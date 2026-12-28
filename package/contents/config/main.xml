@@ -9,10 +9,10 @@
             <default></default>
         </entry>
         <entry name="fontSize" type="Int">
-            <default>0</default>
+            <default></default>
         </entry>
         <entry name="fontWeight" type="Int">
-            <default>0</default>
+            <default></default>
         </entry>
         <!-- -1 follows the theme; 0 is upright; 1 is italic. -->
         <entry name="fontItalic" type="Int">
@@ -40,7 +40,7 @@
             <default>#ffffff</default>
         </entry>
         <entry name="shadowEnabled" type="Bool">
-            <default>false</default>
+            <default>true</default>
         </entry>
         <entry name="shadowColor" type="Color">
             <default>#80000000</default>

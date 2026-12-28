@@ -114,7 +114,7 @@ Run the focused Qt Quick tests (requires Qt Quick Test and `qmltestrunner`):
 QT_QPA_PLATFORM=offscreen qmltestrunner -input tests
 ```
 
-These cover word initials, connecting words, hyphens, apostrophes, and the configuration page’s complete font reset. Use the Qt 6 executable; on installations with multiple Qt versions, it may be under `/usr/lib/qt6/bin/`. Combine these tests with static checks and a manual Plasma smoke test.
+These cover word initials, connecting words, hyphens, apostrophes, the configuration page’s complete font reset, and panel layout hints. Use the Qt 6 executable; on installations with multiple Qt versions, it may be under `/usr/lib/qt6/bin/`. Combine these tests with static checks and a manual Plasma smoke test.
 
 Lint the QML with Qt 6 tooling:
 
@@ -131,7 +131,7 @@ Manual checks:
 1. Start the preview and confirm the wording matches the current local time. Leave it open across a minute boundary and verify it updates.
 2. Check exact-hour, half-hour, before/after-half-hour, and midnight wording against the examples above (the table shows wording before small-cap presentation). To exercise these without changing the system clock, temporarily pass a fixed local date such as `new Date(2026, 0, 1, 8, 47)` to `timeInWords()` in the label binding. Restore `root.currentTime` afterwards.
 3. Open configuration and check font selection/reset, weight, italic, explicit/default font size, system/custom text color, and shadow settings. Test offsets in both directions and check for clipped shadows at high softness. Apply changes and verify the display.
-4. Test the installed widget on the desktop and panel. Log out and back in with the configured widget still present, then confirm its appearance settings persist. Removing and re-adding a widget can create a new instance with default settings.
+4. Test the installed widget on the desktop and on horizontal and vertical panels, including beside other widgets. Check that changing the time text or shadow does not cause overlap. Log out and back in with the configured widget still present, then confirm its appearance settings persist. Removing and re-adding a widget can create a new instance with default settings.
 5. Inspect viewer output for QML errors, and restore any temporary test edits before committing.
 
 Packaging can also be checked without touching your installed widget by using a temporary package root:

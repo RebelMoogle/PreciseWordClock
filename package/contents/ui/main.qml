@@ -2,15 +2,19 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Effects
+import QtQuick.Layouts
 import "Appearance.js" as Appearance
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents
+import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 
 PlasmoidItem {
     id: root
 
     property date currentTime: new Date()
+    readonly property var config: root.Plasmoid.configuration
+    readonly property int formFactor: root.Plasmoid.formFactor
 
     function integerToWords(value) {
         const underTwenty = [
@@ -40,22 +44,22 @@ PlasmoidItem {
 
 
     function timeInWords(date) {
-        let inbetweenText = "after"
+        let inbetweenText = "after";
         let hour = date.getHours();
         let minute = date.getMinutes();
 
-        if (minute == 0) {
-            return `${integerToWords(hour)} o'clock`
+        if (minute === 0) {
+            return `${integerToWords(hour)} o'clock`;
         }
 
-        if (minute == 30){
-            return `Half past ${integerToWords(hour)}`
+        if (minute === 30) {
+            return `Half past ${integerToWords(hour)}`;
         }
 
         if (minute > 30) {
-            minute = 60 - minute
-            hour = (hour + 1) % 24
-            inbetweenText = "to"
+            minute = 60 - minute;
+            hour = (hour + 1) % 24;
+            inbetweenText = "to";
         }
 
         return `${integerToWords(minute)} ${inbetweenText} ${integerToWords(hour)}`;
@@ -73,13 +77,17 @@ PlasmoidItem {
     fullRepresentation: Item {
         // Request room for the effect without consuming the label's content box
         // when a panel gives us less than the preferred size.
-        readonly property bool hasShadow: root.Plasmoid.configuration.shadowEnabled
+        readonly property bool hasShadow: root.config.shadowEnabled
         readonly property real shadowExtent: hasShadow
-            ? Math.ceil(16 * root.Plasmoid.configuration.shadowBlur / 100) : 0
+            ? Math.ceil(16 * root.config.shadowBlur / 100) : 0
         implicitWidth: clockLabel.implicitWidth + 2 * (shadowExtent
-            + (hasShadow ? Math.abs(root.Plasmoid.configuration.shadowOffsetX) : 0))
+            + (hasShadow ? Math.abs(root.config.shadowOffsetX) : 0))
         implicitHeight: clockLabel.implicitHeight + 2 * (shadowExtent
-            + (hasShadow ? Math.abs(root.Plasmoid.configuration.shadowOffsetY) : 0))
+            + (hasShadow ? Math.abs(root.config.shadowOffsetY) : 0))
+        Layout.minimumWidth: root.formFactor === PlasmaCore.Types.Horizontal ? implicitWidth : 0
+        Layout.minimumHeight: root.formFactor === PlasmaCore.Types.Vertical ? implicitHeight : 0
+        Layout.preferredWidth: implicitWidth
+        Layout.preferredHeight: implicitHeight
 
         PlasmaComponents.Label {
             id: clockLabel
@@ -88,28 +96,26 @@ PlasmoidItem {
             height: Math.min(implicitHeight, parent.height)
             text: Appearance.wordInitials(root.timeInWords(root.currentTime))
             textFormat: Text.PlainText
-            font.capitalization: Font.SmallCaps
-            color: root.Plasmoid.configuration.useSystemTextColor
+            color: root.config.useSystemTextColor
                 ? Kirigami.Theme.textColor
-                : root.Plasmoid.configuration.textColor
-            font.family: root.Plasmoid.configuration.fontFamily
-                || Kirigami.Theme.defaultFont.family
-            font.pointSize: root.Plasmoid.configuration.fontSize > 0
-                ? root.Plasmoid.configuration.fontSize
-                : Kirigami.Theme.defaultFont.pointSize
-            font.weight: root.Plasmoid.configuration.fontWeight > 0
-                ? root.Plasmoid.configuration.fontWeight
-                : Kirigami.Theme.defaultFont.weight
-            font.italic: root.Plasmoid.configuration.fontItalic < 0
-                ? Kirigami.Theme.defaultFont.italic
-                : root.Plasmoid.configuration.fontItalic === 1
+                : root.config.textColor
+            font: Qt.font({
+                family: root.config.fontFamily || Kirigami.Theme.defaultFont.family,
+                pointSize: root.config.fontSize > 0
+                    ? root.config.fontSize : Kirigami.Theme.defaultFont.pointSize,
+                weight: root.config.fontWeight > 0
+                    ? root.config.fontWeight : Kirigami.Theme.defaultFont.weight,
+                italic: root.config.fontItalic < 0
+                    ? Kirigami.Theme.defaultFont.italic : root.config.fontItalic === 1,
+                capitalization: Font.SmallCaps
+            })
             layer.enabled: parent.hasShadow
             layer.effect: MultiEffect {
                 shadowEnabled: true
-                shadowColor: root.Plasmoid.configuration.shadowColor
-                shadowHorizontalOffset: root.Plasmoid.configuration.shadowOffsetX
-                shadowVerticalOffset: root.Plasmoid.configuration.shadowOffsetY
-                shadowBlur: root.Plasmoid.configuration.shadowBlur / 100
+                shadowColor: root.config.shadowColor
+                shadowHorizontalOffset: root.config.shadowOffsetX
+                shadowVerticalOffset: root.config.shadowOffsetY
+                shadowBlur: root.config.shadowBlur / 100
                 blurMax: 16
                 autoPaddingEnabled: true
                 // Auto-padding covers blur; add room for displacement too.
