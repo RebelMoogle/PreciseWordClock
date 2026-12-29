@@ -10,8 +10,8 @@
         "Description": "Displays the current time in words",
         "Icon": "clock",
         "Id": "com.github.rebelmoogle.precisewordclock",
-        "Name": "Word Clock",
-        "Version": "0.1"
+        "Name": "Precise Word Clock",
+        "Version": "0.3.0"
     },
     "X-Plasma-API-Minimum-Version": "6.0",
     "KPackageStructure": "Plasma/Applet"
