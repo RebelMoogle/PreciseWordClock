@@ -15,10 +15,17 @@ Kirigami.FormLayout {
     property alias cfg_shadowBlur: shadowBlur.value
     property string cfg_fontFamily
     property alias cfg_fontSize: fontSize.value
+    property alias cfg_showBackground: showBackground.checked
     property alias cfg_useSystemTextColor: useSystemTextColor.checked
     property alias cfg_textColor: textColor.color
     property alias cfg_shadowEnabled: shadowEnabled.checked
     property alias cfg_shadowColor: shadowColor.color
+
+    QQC2.CheckBox {
+        id: showBackground
+        Kirigami.FormData.label: i18n("Background:")
+        text: i18n("Show widget background")
+    }
 
     RowLayout {
         Kirigami.FormData.label: i18n("Font:")

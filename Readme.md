@@ -64,6 +64,7 @@ After installation, open Plasma's **Add Widgets** interface, search for **Word C
 
 Open the widget's configuration through its context menu. The **Appearance** page provides:
 
+- An option to show or hide the widget's themed background (on by default). This does not change a panel's own background.
 - Font family, weight, and italic through the font dialog. The reset button restores system defaults for family, size, weight, and italic.
 - Font size from 0 to 200 points; 0 uses the system default.
 - System text color or a custom text color, including transparency.
@@ -82,7 +83,7 @@ kpackagetool6 --type Plasma/Applet --remove com.codeberg.rebelduck.wordclock
 Preview the checkout without installing it:
 
 ```sh
-
+plasmoidviewer --applet "$PWD/package"
 ```
 
 Close and reopen the viewer after edits so it reloads the QML. To try a horizontal panel layout:
@@ -108,13 +109,15 @@ Keep the `cfg_` properties in the appearance page aligned with the keys in `main
 
 ### Test and verify
 
-Run the focused Qt Quick tests (requires Qt Quick Test and `qmltestrunner`):
+Run the focused Qt Quick tests with the **Qt 6** `qmltestrunner` (requires Qt 6 Quick Test and the Plasma 6 QML modules). For example:
 
 ```sh
-QT_QPA_PLATFORM=offscreen qmltestrunner -input tests
+QT_QPA_PLATFORM=offscreen /usr/lib/qt6/bin/qmltestrunner -input tests
 ```
 
-These cover word initials, connecting words, hyphens, apostrophes, the configuration page’s complete font reset, and panel layout hints. Use the Qt 6 executable; on installations with multiple Qt versions, it may be under `/usr/lib/qt6/bin/`. Combine these tests with static checks and a manual Plasma smoke test.
+The executable's location varies by distribution; use the Qt 6 path installed on your system. An unqualified `qmltestrunner` may select Qt 5 and report `Library import requires a version`.
+
+These cover word initials, small-cap font updates, configuration controls, background hints, and panel layout hints. Combine these tests with static checks and a manual Plasma smoke test.
 
 Lint the QML with Qt 6 tooling:
 
@@ -130,7 +133,7 @@ Manual checks:
 
 1. Start the preview and confirm the wording matches the current local time. Leave it open across a minute boundary and verify it updates.
 2. Check exact-hour, half-hour, before/after-half-hour, and midnight wording against the examples above (the table shows wording before small-cap presentation). To exercise these without changing the system clock, temporarily pass a fixed local date such as `new Date(2026, 0, 1, 8, 47)` to `timeInWords()` in the label binding. Restore `root.currentTime` afterwards.
-3. Open configuration and check font selection/reset, weight, italic, explicit/default font size, system/custom text color, and shadow settings. Test offsets in both directions and check for clipped shadows at high softness. Apply changes and verify the display.
+3. Open configuration and check the background toggle, font selection/reset, weight, italic, explicit/default font size, system/custom text color, and shadow settings. Test offsets in both directions and check for clipped shadows at high softness. Apply changes and verify the display.
 4. Test the installed widget on the desktop and on horizontal and vertical panels, including beside other widgets. Check that changing the time text or shadow does not cause overlap. Log out and back in with the configured widget still present, then confirm its appearance settings persist. Removing and re-adding a widget can create a new instance with default settings.
 5. Inspect viewer output for QML errors, and restore any temporary test edits before committing.
 

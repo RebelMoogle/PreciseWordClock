@@ -13,8 +13,16 @@ PlasmoidItem {
     id: root
 
     property date currentTime: new Date()
-    readonly property var config: root.Plasmoid.configuration
-    readonly property int formFactor: root.Plasmoid.formFactor
+    readonly property var applet: root.Plasmoid
+    readonly property var config: root.applet.configuration
+    readonly property int formFactor: root.applet.formFactor
+
+    Binding {
+        target: root.applet
+        property: "backgroundHints"
+        value: root.config.showBackground
+            ? PlasmaCore.Types.DefaultBackground : PlasmaCore.Types.NoBackground
+    }
 
     function integerToWords(value) {
         const underTwenty = [

@@ -9,8 +9,16 @@ TestCase {
     when: windowShown
 
     Component {
+        id: appletComponent
+        QtObject {
+            property int backgroundHints: -1
+        }
+    }
+
+    Component {
         id: settingsComponent
         QtObject {
+            property bool showBackground: true
             property bool shadowEnabled: false
             property int shadowBlur: 30
             property int shadowOffsetX: 2
@@ -42,11 +50,13 @@ TestCase {
     }
 
     function createClock(formFactor) {
+        const applet = createTemporaryObject(appletComponent, testCase)
         const settings = createTemporaryObject(settingsComponent, testCase)
         const panel = createTemporaryObject(panelComponent, testCase)
         const component = Qt.createComponent("../package/contents/ui/main.qml")
         compare(component.status, Component.Ready, component.errorString())
         const clock = createTemporaryObject(component, testCase, {
+            applet: applet,
             config: settings,
             formFactor: formFactor,
             currentTime: new Date(2026, 0, 1, 1, 0)
@@ -54,7 +64,16 @@ TestCase {
         verify(clock !== null, component.errorString())
         const representation = clock.fullRepresentation.createObject(panel)
         verify(representation !== null)
-        return { clock: clock, panel: panel, representation: representation, settings: settings }
+        return { clock: clock, panel: panel, representation: representation, settings: settings, applet: applet }
+    }
+
+    function test_backgroundFollowsSetting() {
+        const fixture = createClock(PlasmaCore.Types.Horizontal)
+        compare(fixture.applet.backgroundHints, PlasmaCore.Types.DefaultBackground)
+        fixture.settings.showBackground = false
+        tryCompare(fixture.applet, "backgroundHints", PlasmaCore.Types.NoBackground)
+        fixture.settings.showBackground = true
+        tryCompare(fixture.applet, "backgroundHints", PlasmaCore.Types.DefaultBackground)
     }
 
     function test_horizontalPanelTracksContent() {

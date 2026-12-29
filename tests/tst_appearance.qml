@@ -10,6 +10,7 @@ TestCase {
     Component {
         id: settingsComponent
         QtObject {
+            property bool showBackground: true
             property bool shadowEnabled: false
             property int shadowBlur: 30
             property int shadowOffsetX: 2

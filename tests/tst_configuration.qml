@@ -52,4 +52,30 @@ TestCase {
         page.cfg_fontSize = 18;
         verify(reset.enabled, "A size-only override must be resettable");
     }
+
+    function test_backgroundSetting() {
+        const host = createTemporaryObject(hostComponent, testCase);
+        const component = Qt.createComponent("../package/contents/ui/configAppearance.qml");
+        compare(component.status, Component.Ready, component.errorString());
+        const page = createTemporaryObject(component, host, { cfg_showBackground: true });
+        verify(page !== null, component.errorString());
+        const checkbox = findBackgroundCheckbox(page);
+        verify(checkbox !== null);
+        verify(checkbox.checked);
+        checkbox.click();
+        compare(page.cfg_showBackground, false);
+        page.cfg_showBackground = true;
+        verify(checkbox.checked);
+    }
+
+    function findBackgroundCheckbox(item) {
+        if (item instanceof QQC2.CheckBox && item.text === "Show widget background")
+            return item;
+        for (let child of item.children) {
+            const found = findBackgroundCheckbox(child);
+            if (found)
+                return found;
+        }
+        return null;
+    }
 }
