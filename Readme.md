@@ -1,10 +1,12 @@
 # Word Clock — KDE Plasma 6 widget
 
-Word Clock displays the current local time in English words, exact to the minute. I created it because my son complained that the fuzzy clock was “inaccurate”: when it showed “Quarter to Nine”, he would say “but it's 8:47!”.
+Word Clock displays the current local time in English words, exact to the minute. I created it because my son complained that the [fuzzy clock](https://techbase.kde.org/Projects/Plasma/Plasmoids#Fuzzy_Clock) was “inaccurate”: when it showed “Quarter to Nine”, he would say “but it's 8:47!”. 
 
 Examples of the current output:
 
 <img width="193" height="28" alt="image" src="https://github.com/user-attachments/assets/b7684898-0fbf-47cc-a2bb-2207d286090d" />
+<img width="1037" height="224" alt="image" src="https://github.com/user-attachments/assets/e2a9e322-356d-4fd5-900c-6d3aa5958944" />
+
 
 
 | Local time | Display |
@@ -44,8 +46,6 @@ If it is already installed, update it instead:
 ```sh
 kpackagetool6 --type Plasma/Applet --upgrade ./package
 ```
-
-These commands copy the package into the user's Plasma data directory, normally `~/.local/share/plasma/plasmoids/com.codeberg.rebelduck.wordclock/`. Editing this checkout does not automatically update that installed copy.
 
 To create a distributable `.plasmoid` archive, install the `zip` command and run:
 
