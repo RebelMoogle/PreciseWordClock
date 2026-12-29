@@ -64,7 +64,7 @@ After installation, open Plasma's **Add Widgets** interface, search for **Word C
 
 Open the widget's configuration through its context menu. The **Appearance** page provides:
 
-- An option to show or hide the widget's themed background (on by default). This does not change a panel's own background.
+- An option to show or hide the widget's themed background (off by default). This does not change a panel's own background.
 - Font family, weight, and italic through the font dialog. The reset button restores system defaults for family, size, weight, and italic.
 - Font size from 0 to 200 points; 0 uses the system default.
 - System text color or a custom text color, including transparency.
