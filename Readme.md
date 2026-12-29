@@ -4,8 +4,9 @@ Word Clock displays the current local time in English words, exact to the minute
 
 Examples of the current output:
 
-<img width="193" height="28" alt="image" src="https://github.com/user-attachments/assets/b7684898-0fbf-47cc-a2bb-2207d286090d" />
-<img width="1037" height="224" alt="image" src="https://github.com/user-attachments/assets/e2a9e322-356d-4fd5-900c-6d3aa5958944" />
+<img width="110" height="44" alt="image" src="https://github.com/user-attachments/assets/7359a791-8cdb-4371-9076-29327c8c14cb" />
+<img width="492" height="124" alt="image" src="https://github.com/user-attachments/assets/023d2932-7b9b-4e2c-8287-4731b83ae0de" />
+
 
 
 
