@@ -9,16 +9,20 @@ Examples of the current output:
 
 
 
-| Local time | Display |
-| --- | --- |
-| 08:00 | `Eight O'Clock` |
-| 08:17 | `Seventeen after Eight` |
-| 08:30 | `Half past Eight` |
-| 08:47 | `Thirteen to Nine` |
-| 13:00 | `Thirteen o'Clock` |
-| 23:59 | `One to Zero` |
+| Local time | 12-hour mode (default) | 24-hour mode |
+| --- | --- | --- |
+| 00:00 | `Midnight` | `Midnight` |
+| 08:00 | `Eight o'Clock` | `Eight o'Clock` |
+| 08:15 | `Quarter after Eight` | `Quarter after Eight` |
+| 08:30 | `Half past Eight` | `Half past Eight` |
+| 08:47 | `Thirteen 'til Nine` | `Thirteen 'til Nine` |
+| 11:45 | `Quarter 'til Noon` | `Quarter 'til Noon` |
+| 12:00 | `Noon` | `Noon` |
+| 13:00 | `One o'Clock` | `Thirteen o'Clock` |
+| 15:45 | `Quarter 'til Four` | `Quarter 'til Sixteen` |
+| 23:59 | `One 'til Midnight` | `One 'til Midnight` |
 
-The widget reads the system's local time every second. It currently uses 24-hour hour values, including zero for midnight, and does not translate the clock text or provide a 12-hour option. Text is rendered in Qt small caps: word initials are full-size capitals, while other letters and connecting words (`before`, `after`, `of`, `to`, `past`, and the `o'` prefix) use smaller capitals. Hyphenated number components each receive an initial capital.
+The widget reads the system's local time every second. It defaults to 12-hour wording without an AM/PM indicator; 24-hour wording is available in settings. Noon and midnight are named in both modes, including in phrases referring to those hours. Clock text is not translated. Text is rendered in Qt small caps: word initials are full-size capitals, while other letters and connecting words (`before`, `after`, `of`, `to`, `past`, `'til`, and the `o'` prefix) use smaller capitals. Hyphenated number components each receive an initial capital.
 
 ## Requirements
 
@@ -69,6 +73,7 @@ After installation, open Plasma's **Add Widgets** interface, search for **Word C
 
 Open the widget's configuration through its context menu. The **Appearance** page provides:
 
+- A 24-hour time option, off by default; existing instances also use 12-hour wording until changed.
 - An option to show or hide the widget's themed background (off by default). This does not change a panel's own background.
 - Font family, weight, and italic through the font dialog. The reset button restores system defaults for family, size, weight, and italic.
 - Font size from 0 to 200 points; 0 uses the system default.
@@ -122,7 +127,7 @@ QT_QPA_PLATFORM=offscreen /usr/lib/qt6/bin/qmltestrunner -input tests
 
 The executable's location varies by distribution; use the Qt 6 path installed on your system. An unqualified `qmltestrunner` may select Qt 5 and report `Library import requires a version`.
 
-These cover word initials, small-cap font updates, configuration controls, background hints, and panel layout hints. Combine these tests with static checks and a manual Plasma smoke test.
+These cover time wording and format switching, word initials, small-cap font updates, configuration controls, background hints, and panel layout hints. Combine these tests with static checks and a manual Plasma smoke test.
 
 Lint the QML with Qt 6 tooling:
 
@@ -137,8 +142,8 @@ If the linter reports missing KDE imports, check that the development QML module
 Manual checks:
 
 1. Start the preview and confirm the wording matches the current local time. Leave it open across a minute boundary and verify it updates.
-2. Check exact-hour, half-hour, before/after-half-hour, and midnight wording against the examples above (the table shows wording before small-cap presentation). To exercise these without changing the system clock, temporarily pass a fixed local date such as `new Date(2026, 0, 1, 8, 47)` to `timeInWords()` in the label binding. Restore `root.currentTime` afterwards.
-3. Open configuration and check the background toggle, font selection/reset, weight, italic, explicit/default font size, system/custom text color, and shadow settings. Test offsets in both directions and check for clipped shadows at high softness. Apply changes and verify the display.
+2. Check exact-hour, quarter-hour, half-hour, before/after-half-hour, noon, and midnight wording against the examples above (the table shows wording before small-cap presentation). To exercise these without changing the system clock, temporarily pass a fixed local date such as `new Date(2026, 0, 1, 8, 47)` to `timeInWords()` in the label binding. Restore `root.currentTime` afterwards.
+3. Open configuration and check the time format and background toggles, font selection/reset, weight, italic, explicit/default font size, system/custom text color, and shadow settings. Apply changes and verify the display, including that the time format persists after reopening configuration. Test offsets in both directions and check for clipped shadows at high softness.
 4. Test the installed widget on the desktop and on horizontal and vertical panels, including beside other widgets. Check that changing the time text or shadow does not cause overlap. Log out and back in with the configured widget still present, then confirm its appearance settings persist. Removing and re-adding a widget can create a new instance with default settings.
 5. Inspect viewer output for QML errors, and restore any temporary test edits before committing.
 

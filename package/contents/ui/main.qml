@@ -51,26 +51,29 @@ PlasmoidItem {
     }
 
 
-    function timeInWords(date) {
-        let inbetweenText = "after";
-        let hour = date.getHours();
-        let minute = date.getMinutes();
-
-        if (minute === 0) {
-            return `${integerToWords(hour)} o'clock`;
+    function timeInWords(date, use24Hour) {
+        const minute = date.getMinutes();
+        const beforeHour = minute > 30;
+        const hour = (date.getHours() + (beforeHour ? 1 : 0)) % 24;
+        const namedHour = hour === 0 || hour === 12;
+        let hourText;
+        if (hour === 0) {
+            hourText = "midnight";
+        } else if (hour === 12) {
+            hourText = "noon";
+        } else {
+            const displayedHour = use24Hour ? hour : hour % 12;
+            hourText = integerToWords(displayedHour);
         }
 
-        if (minute === 30) {
-            return `Half past ${integerToWords(hour)}`;
-        }
+        if (minute === 0)
+            return namedHour ? hourText : `${hourText} o'clock`;
+        if (minute === 30)
+            return `Half past ${hourText}`;
 
-        if (minute > 30) {
-            minute = 60 - minute;
-            hour = (hour + 1) % 24;
-            inbetweenText = "to";
-        }
-
-        return `${integerToWords(minute)} ${inbetweenText} ${integerToWords(hour)}`;
+        const distance = beforeHour ? 60 - minute : minute;
+        const minuteText = distance === 15 ? "quarter" : integerToWords(distance);
+        return `${minuteText} ${beforeHour ? "'til" : "after"} ${hourText}`;
     }
 
     preferredRepresentation: fullRepresentation
@@ -102,7 +105,7 @@ PlasmoidItem {
             anchors.centerIn: parent
             width: Math.min(implicitWidth, parent.width)
             height: Math.min(implicitHeight, parent.height)
-            text: Appearance.wordInitials(root.timeInWords(root.currentTime))
+            text: Appearance.wordInitials(root.timeInWords(root.currentTime, root.config.use24Hour))
             textFormat: Text.PlainText
             color: root.config.useSystemTextColor
                 ? Kirigami.Theme.textColor

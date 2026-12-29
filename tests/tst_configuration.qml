@@ -59,7 +59,7 @@ TestCase {
         compare(component.status, Component.Ready, component.errorString());
         const page = createTemporaryObject(component, host, { cfg_showBackground: true });
         verify(page !== null, component.errorString());
-        const checkbox = findBackgroundCheckbox(page);
+        const checkbox = findCheckbox(page, "Show widget background");
         verify(checkbox !== null);
         verify(checkbox.checked);
         checkbox.click();
@@ -68,11 +68,26 @@ TestCase {
         verify(checkbox.checked);
     }
 
-    function findBackgroundCheckbox(item) {
-        if (item instanceof QQC2.CheckBox && item.text === "Show widget background")
+    function test_timeFormatSetting() {
+        const host = createTemporaryObject(hostComponent, testCase);
+        const component = Qt.createComponent("../package/contents/ui/configAppearance.qml");
+        compare(component.status, Component.Ready, component.errorString());
+        const page = createTemporaryObject(component, host, { cfg_use24Hour: false });
+        verify(page !== null, component.errorString());
+        const checkbox = findCheckbox(page, "Use 24-hour time");
+        verify(checkbox !== null);
+        verify(!checkbox.checked);
+        checkbox.click();
+        compare(page.cfg_use24Hour, true);
+        page.cfg_use24Hour = false;
+        verify(!checkbox.checked);
+    }
+
+    function findCheckbox(item, text) {
+        if (item instanceof QQC2.CheckBox && item.text === text)
             return item;
         for (let child of item.children) {
-            const found = findBackgroundCheckbox(child);
+            const found = findCheckbox(child, text);
             if (found)
                 return found;
         }
