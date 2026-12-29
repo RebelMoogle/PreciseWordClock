@@ -9,7 +9,7 @@
         "Category": "Date and Time",
         "Description": "Displays the current time in words",
         "Icon": "clock",
-        "Id": "com.codeberg.rebelduck.wordclock",
+        "Id": "com.github.rebelmoogle.precisewordclock",
         "Name": "Word Clock",
         "Version": "0.1"
     },

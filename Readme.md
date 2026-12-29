@@ -47,6 +47,8 @@ If it is already installed, update it instead:
 kpackagetool6 --type Plasma/Applet --upgrade ./package
 ```
 
+These commands copy the package into the user's Plasma data directory, normally `~/.local/share/plasma/plasmoids/com.github.rebelmoogle.precisewordclock/`. Editing this checkout does not automatically update that installed copy.
+
 To create a distributable `.plasmoid` archive, install the `zip` command and run:
 
 ```sh
@@ -78,7 +80,7 @@ The defaults use the system font and text color, with the shadow disabled. Resiz
 To remove the installed package:
 
 ```sh
-kpackagetool6 --type Plasma/Applet --remove com.codeberg.rebelduck.wordclock
+kpackagetool6 --type Plasma/Applet --remove com.github.rebelmoogle.precisewordclock
 ```
 
 ## Development
@@ -140,14 +142,15 @@ Manual checks:
 4. Test the installed widget on the desktop and on horizontal and vertical panels, including beside other widgets. Check that changing the time text or shadow does not cause overlap. Log out and back in with the configured widget still present, then confirm its appearance settings persist. Removing and re-adding a widget can create a new instance with default settings.
 5. Inspect viewer output for QML errors, and restore any temporary test edits before committing.
 
-Packaging can also be checked without touching your installed widget by using a temporary package root:
+Packaging can also be checked without touching your installed widget by using a temporary data directory:
 
 ```sh
 test_root=$(mktemp -d)
-kpackagetool6 --type Plasma/Applet --packageroot "$test_root" --install ./package
-kpackagetool6 --type Plasma/Applet --packageroot "$test_root" --upgrade ./package
-kpackagetool6 --type Plasma/Applet --packageroot "$test_root" \
-  --remove com.codeberg.rebelduck.wordclock
+XDG_DATA_HOME="$test_root" kpackagetool6 --type Plasma/Applet --install ./package
+XDG_DATA_HOME="$test_root" kpackagetool6 --type Plasma/Applet --upgrade ./package
+XDG_DATA_HOME="$test_root" kpackagetool6 --type Plasma/Applet \
+  --remove com.github.rebelmoogle.precisewordclock
+rmdir "$test_root/plasma/plasmoids" "$test_root/plasma"
 rmdir "$test_root"
 ```
 
