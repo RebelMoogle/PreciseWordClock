@@ -38,6 +38,9 @@ Run the commands below from the repository root.
 
 ## Build and install
 
+Check the [Releases](https://github.com/RebelMoogle/PreciseWordClock/releases) for a current `Plasmoid` that you can install through KDE Widgets directly ("Install Widget from Local File.")
+
+If you want to build it yourself, you can do the following:
 There is no compilation step, build system, or dependency download step. The `package/` directory is already the runnable Plasma package.
 
 Install it for the current user:
