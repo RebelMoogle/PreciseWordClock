@@ -4,14 +4,17 @@ Word Clock displays the current local time in English words, exact to the minute
 
 Examples of the current output:
 
+<img width="193" height="28" alt="image" src="https://github.com/user-attachments/assets/b7684898-0fbf-47cc-a2bb-2207d286090d" />
+
+
 | Local time | Display |
 | --- | --- |
-| 08:00 | `eight o'clock` |
-| 08:17 | `seventeen after eight` |
-| 08:30 | `Half past eight` |
-| 08:47 | `thirteen to nine` |
-| 13:00 | `thirteen o'clock` |
-| 23:59 | `one to zero` |
+| 08:00 | `Eight O'Clock` |
+| 08:17 | `Seventeen after Eight` |
+| 08:30 | `Half past Eight` |
+| 08:47 | `Thirteen to Nine` |
+| 13:00 | `Thirteen o'Clock` |
+| 23:59 | `One to Zero` |
 
 The widget reads the system's local time every second. It currently uses 24-hour hour values, including zero for midnight, and does not translate the clock text or provide a 12-hour option. Text is rendered in Qt small caps: word initials are full-size capitals, while other letters and connecting words (`before`, `after`, `of`, `to`, `past`, and the `o'` prefix) use smaller capitals. Hyphenated number components each receive an initial capital.
 
