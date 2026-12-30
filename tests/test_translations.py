@@ -130,6 +130,8 @@ class TranslationTests(unittest.TestCase):
             ("tst_french.qml", "fr"),
             ("tst_spanish.qml", "es"),
             ("tst_portuguese.qml", "pt_BR"),
+            ("tst_european_portuguese.qml", "pt"),
+            ("tst_italian.qml", "it"),
         ):
             with self.subTest(locale=locale):
                 qml = (ROOT / "tests" / test_file).read_text(encoding="utf-8")
@@ -144,7 +146,7 @@ class TranslationTests(unittest.TestCase):
                     self.assertEqual(value, catalog[context], context)
 
     def test_added_catalogs_are_complete(self):
-        for locale in ("fr", "es", "pt_BR"):
+        for locale in ("fr", "es", "pt_BR", "pt", "it"):
             catalog = translations.read_po(ROOT / "translations" / f"{locale}.po")
             for key in self.template:
                 with self.subTest(locale=locale, context=key[0]):
@@ -174,9 +176,23 @@ class TranslationTests(unittest.TestCase):
                 self.assertEqual(plugin["Description[es]"], "Muestra la hora actual en palabras")
                 self.assertEqual(plugin["Name[pt_BR]"], "Relógio preciso em palavras")
                 self.assertEqual(plugin["Description[pt_BR]"], "Exibe a hora atual em palavras")
+                self.assertEqual(plugin["Name[pt]"], "Relógio preciso em palavras")
+                self.assertEqual(plugin["Description[pt]"], "Mostra a hora atual por extenso")
+                self.assertEqual(plugin["Name[it]"], "Orologio preciso in parole")
+                self.assertEqual(plugin["Description[it]"], "Mostra l'ora attuale in parole")
                 domain = "plasma_applet_" + plugin["Id"]
+                italian_mo = archive.read(f"contents/locale/it/LC_MESSAGES/{domain}.mo")
+                italian = gettext.GNUTranslations(io.BytesIO(italian_mo))
+                self.assertEqual(italian.pgettext("clock hour singular", "{number}"), "È l'{number}")
+                self.assertEqual(italian.pgettext("clock minute number 1", "One"), "un")
+                self.assertEqual(italian.pgettext("clock number 23", "Twenty-Three"), "ventitré")
+                european_mo = archive.read(f"contents/locale/pt/LC_MESSAGES/{domain}.mo")
+                european = gettext.GNUTranslations(io.BytesIO(european_mo))
+                self.assertEqual(european.pgettext("clock number 16", "Sixteen"), "dezasseis")
+                self.assertEqual(european.pgettext("clock template quarter after", "Quarter after {current}"), "{current} e um quarto")
                 portuguese_mo = archive.read(f"contents/locale/pt_BR/LC_MESSAGES/{domain}.mo")
                 portuguese = gettext.GNUTranslations(io.BytesIO(portuguese_mo))
+                self.assertEqual(portuguese.pgettext("clock number 16", "Sixteen"), "dezesseis")
                 self.assertEqual(portuguese.pgettext("clock number 2", "Two"), "duas")
                 self.assertEqual(portuguese.pgettext("clock minute number 2", "Two"), "dois")
                 self.assertEqual(portuguese.pgettext("clock number 22", "Twenty-Two"), "vinte e duas")
@@ -218,6 +234,14 @@ class TranslationTests(unittest.TestCase):
                 installed.write_bytes(mo)
                 regional = gettext.translation(domain, str(localedir), languages=["de_DE"])
                 self.assertEqual(regional.pgettext("clock exact hour one", "One"), "Ein")
+                for locale, contents in (("pt", european_mo), ("pt_BR", portuguese_mo)):
+                    destination = localedir / locale / "LC_MESSAGES" / (domain + ".mo")
+                    destination.parent.mkdir(parents=True)
+                    destination.write_bytes(contents)
+                portugal = gettext.translation(domain, str(localedir), languages=["pt_PT"])
+                brazil = gettext.translation(domain, str(localedir), languages=["pt_BR"])
+                self.assertEqual(portugal.pgettext("clock number 16", "Sixteen"), "dezasseis")
+                self.assertEqual(brazil.pgettext("clock number 16", "Sixteen"), "dezesseis")
                 fallback = gettext.translation(domain, str(localedir), languages=["fr"], fallback=True)
                 self.assertEqual(fallback.pgettext("clock exact hour one", "One"), "One")
 

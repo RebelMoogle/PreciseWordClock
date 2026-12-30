@@ -22,7 +22,7 @@ Examples of the current output:
 | 15:45 | `Quarter 'til Four` | `Quarter 'til Sixteen` |
 | 23:59 | `One 'til Midnight` | `One 'til Midnight` |
 
-The widget reads the system's local time every second. It defaults to 12-hour wording without an AM/PM indicator; 24-hour wording is available in settings. In English, noon and midnight are named in both modes, including in phrases referring to those hours. Brazilian Portuguese, English, French, German, and Spanish are available; the widget follows Plasma's language preferences and falls back to English where no translation is available. The examples above show English.
+The widget reads the system's local time every second. It defaults to 12-hour wording without an AM/PM indicator; 24-hour wording is available in settings. In English, noon and midnight are named in both modes, including in phrases referring to those hours. Brazilian and European Portuguese, English, French, German, Italian, and Spanish are available; the widget follows Plasma's language preferences and falls back to English where no translation is available. The examples above show English.
 
 Text uses Qt small caps. Translators control which letters are full-size; the appearance depends on the selected font and writing system.
 
@@ -124,7 +124,7 @@ The source language is English. Translations are UTF-8 gettext PO files in `tran
 
 Widget and settings source messages and their contextual translation calls live in `package/contents/ui/Strings.qml`; use its named helpers from other QML files. The widget-picker name and description remain in `package/metadata.json`, which Plasma also needs for direct source-package installation.
 
-After changing source messages, run `python3 tools/translations.py update` to regenerate the POT and merge existing catalogs, then review changed and untranslated entries. The build compiles each PO into the package and generates localized metadata from the same catalog; generated MO files are not committed. Shared number words and templates may not express every language's inflections or conventions. If needed, discuss formatter changes rather than forcing an incorrect translation. Brazilian Portuguese, French, German, and Spanish wording should be reviewed by native speakers.
+After changing source messages, run `python3 tools/translations.py update` to regenerate the POT and merge existing catalogs, then review changed and untranslated entries. The build compiles each PO into the package and generates localized metadata from the same catalog; generated MO files are not committed. Shared number words and templates may not express every language's inflections or conventions. If needed, discuss formatter changes rather than forcing an incorrect translation. Brazilian and European Portuguese, French, German, Italian, and Spanish wording should be reviewed by native speakers.
 
 ### Source layout
 
