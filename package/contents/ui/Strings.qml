@@ -42,7 +42,9 @@ QtObject {
 
     function minuteText(value) {
         const word = value === 1 ? i18nc("clock minute number 1", "One")
+            : value === 2 ? i18nc("clock minute number 2", "Two")
             : value === 21 ? i18nc("clock minute number 21", "Twenty-One")
+            : value === 22 ? i18nc("clock minute number 22", "Twenty-Two")
             : number(value);
         let template;
         if (value === 1) {

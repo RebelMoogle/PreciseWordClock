@@ -22,7 +22,9 @@ TestCase {
             "clock exact hour one": "Ein",
             "clock number 1": "Eins",
             "clock minute number 1": "Eins",
+            "clock minute number 2": "Zwei",
             "clock minute number 21": "Einundzwanzig",
+            "clock minute number 22": "Zweiundzwanzig",
             "clock number 4": "Vier",
             "clock number 7": "Sieben",
             "clock number 9": "Neun",
@@ -114,7 +116,9 @@ TestCase {
             { tag: "quarter before sixteen", hour: 15, minute: 45, mode: true, expected: "Viertel vor Sechzehn" },
             { tag: "before one", hour: 12, minute: 30, mode: false, expected: "halb Eins" },
             { tag: "seven after four", hour: 4, minute: 7, mode: false, expected: "Sieben nach Vier" },
+            { tag: "two after four", hour: 4, minute: 2, mode: false, expected: "Zwei nach Vier" },
             { tag: "twenty-one after four", hour: 4, minute: 21, mode: false, expected: "Einundzwanzig nach Vier" },
+            { tag: "twenty-two after four", hour: 4, minute: 22, mode: false, expected: "Zweiundzwanzig nach Vier" },
             { tag: "thirteen before four", hour: 15, minute: 47, mode: false, expected: "Dreizehn vor Vier" },
             { tag: "twenty-nine before nine", hour: 8, minute: 31, mode: false, expected: "Neunundzwanzig vor Neun" }
         ]

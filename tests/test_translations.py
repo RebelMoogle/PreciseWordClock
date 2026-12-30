@@ -129,6 +129,7 @@ class TranslationTests(unittest.TestCase):
             ("tst_localization.qml", "de"),
             ("tst_french.qml", "fr"),
             ("tst_spanish.qml", "es"),
+            ("tst_portuguese.qml", "pt_BR"),
         ):
             with self.subTest(locale=locale):
                 qml = (ROOT / "tests" / test_file).read_text(encoding="utf-8")
@@ -142,8 +143,8 @@ class TranslationTests(unittest.TestCase):
                 for context, value in mocked.items():
                     self.assertEqual(value, catalog[context], context)
 
-    def test_french_and_spanish_catalogs_are_complete(self):
-        for locale in ("fr", "es"):
+    def test_added_catalogs_are_complete(self):
+        for locale in ("fr", "es", "pt_BR"):
             catalog = translations.read_po(ROOT / "translations" / f"{locale}.po")
             for key in self.template:
                 with self.subTest(locale=locale, context=key[0]):
@@ -171,7 +172,15 @@ class TranslationTests(unittest.TestCase):
                 self.assertEqual(plugin["Description[fr]"], "Affiche l’heure actuelle en toutes lettres")
                 self.assertEqual(plugin["Name[es]"], "Reloj preciso en palabras")
                 self.assertEqual(plugin["Description[es]"], "Muestra la hora actual en palabras")
+                self.assertEqual(plugin["Name[pt_BR]"], "Relógio preciso em palavras")
+                self.assertEqual(plugin["Description[pt_BR]"], "Exibe a hora atual em palavras")
                 domain = "plasma_applet_" + plugin["Id"]
+                portuguese_mo = archive.read(f"contents/locale/pt_BR/LC_MESSAGES/{domain}.mo")
+                portuguese = gettext.GNUTranslations(io.BytesIO(portuguese_mo))
+                self.assertEqual(portuguese.pgettext("clock number 2", "Two"), "duas")
+                self.assertEqual(portuguese.pgettext("clock minute number 2", "Two"), "dois")
+                self.assertEqual(portuguese.pgettext("clock number 22", "Twenty-Two"), "vinte e duas")
+                self.assertEqual(portuguese.pgettext("clock minute number 22", "Twenty-Two"), "vinte e dois")
                 spanish_mo = archive.read(f"contents/locale/es/LC_MESSAGES/{domain}.mo")
                 spanish = gettext.GNUTranslations(io.BytesIO(spanish_mo))
                 self.assertEqual(spanish.pgettext("clock hour singular", "{number}"), "Es la {number}")

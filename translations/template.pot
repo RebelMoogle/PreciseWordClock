@@ -168,8 +168,18 @@ msgid "One"
 msgstr ""
 
 #: package/contents/ui/Strings.qml
+msgctxt "clock minute number 2"
+msgid "Two"
+msgstr ""
+
+#: package/contents/ui/Strings.qml
 msgctxt "clock minute number 21"
 msgid "Twenty-One"
+msgstr ""
+
+#: package/contents/ui/Strings.qml
+msgctxt "clock minute number 22"
+msgid "Twenty-Two"
 msgstr ""
 
 #. i18n: {number} is the minute distance one; include a unit if needed.
