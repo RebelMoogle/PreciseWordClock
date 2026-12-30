@@ -8,6 +8,8 @@ TestCase {
     name: "ClockLayout"
     when: windowShown
 
+    function i18nc(context, text) { return text }
+
     Component {
         id: appletComponent
         QtObject {
@@ -79,41 +81,57 @@ TestCase {
 
     function test_timeInWords_data() {
         return [
-            { tag: "midnight 12", hour: 0, minute: 0, use24Hour: false, expected: "midnight" },
-            { tag: "midnight 24", hour: 0, minute: 0, use24Hour: true, expected: "midnight" },
-            { tag: "noon 12", hour: 12, minute: 0, use24Hour: false, expected: "noon" },
-            { tag: "noon 24", hour: 12, minute: 0, use24Hour: true, expected: "noon" },
-            { tag: "hour 12", hour: 13, minute: 0, use24Hour: false, expected: "one o'clock" },
-            { tag: "hour 24", hour: 13, minute: 0, use24Hour: true, expected: "thirteen o'clock" },
-            { tag: "quarter after 12", hour: 15, minute: 15, use24Hour: false, expected: "quarter after three" },
-            { tag: "quarter after 24", hour: 15, minute: 15, use24Hour: true, expected: "quarter after fifteen" },
-            { tag: "quarter til 12", hour: 15, minute: 45, use24Hour: false, expected: "quarter 'til four" },
-            { tag: "quarter til 24", hour: 15, minute: 45, use24Hour: true, expected: "quarter 'til sixteen" },
-            { tag: "thirteen til 12", hour: 15, minute: 47, use24Hour: false, expected: "thirteen 'til four" },
-            { tag: "thirteen til 24", hour: 15, minute: 47, use24Hour: true, expected: "thirteen 'til sixteen" },
-            { tag: "half past ordinary", hour: 8, minute: 30, use24Hour: false, expected: "Half past eight" },
-            { tag: "half past eleven 12", hour: 23, minute: 30, use24Hour: false, expected: "Half past eleven" },
-            { tag: "half past twenty-three 24", hour: 23, minute: 30, use24Hour: true, expected: "Half past twenty-three" },
-            { tag: "after midnight rollover 12", hour: 0, minute: 31, use24Hour: false, expected: "twenty-nine 'til one" },
-            { tag: "quarter til noon", hour: 11, minute: 45, use24Hour: false, expected: "quarter 'til noon" },
-            { tag: "quarter til noon 24", hour: 11, minute: 45, use24Hour: true, expected: "quarter 'til noon" },
-            { tag: "quarter after noon", hour: 12, minute: 15, use24Hour: true, expected: "quarter after noon" },
-            { tag: "half past noon", hour: 12, minute: 30, use24Hour: false, expected: "Half past noon" },
-            { tag: "noon rollover", hour: 11, minute: 31, use24Hour: true, expected: "twenty-nine 'til noon" },
-            { tag: "quarter til midnight", hour: 23, minute: 45, use24Hour: false, expected: "quarter 'til midnight" },
-            { tag: "quarter til midnight 24", hour: 23, minute: 45, use24Hour: true, expected: "quarter 'til midnight" },
-            { tag: "quarter after midnight", hour: 0, minute: 15, use24Hour: false, expected: "quarter after midnight" },
-            { tag: "half past midnight", hour: 0, minute: 30, use24Hour: true, expected: "Half past midnight" },
-            { tag: "midnight rollover", hour: 23, minute: 31, use24Hour: false, expected: "twenty-nine 'til midnight" },
-            { tag: "last minute 12", hour: 23, minute: 59, use24Hour: false, expected: "one 'til midnight" },
-            { tag: "last minute 24", hour: 23, minute: 59, use24Hour: true, expected: "one 'til midnight" }
+            { tag: "midnight 12", hour: 0, minute: 0, use24Hour: false, expected: "Midnight" },
+            { tag: "midnight 24", hour: 0, minute: 0, use24Hour: true, expected: "Midnight" },
+            { tag: "noon 12", hour: 12, minute: 0, use24Hour: false, expected: "Noon" },
+            { tag: "noon 24", hour: 12, minute: 0, use24Hour: true, expected: "Noon" },
+            { tag: "hour 12", hour: 13, minute: 0, use24Hour: false, expected: "One o'Clock" },
+            { tag: "hour 24", hour: 13, minute: 0, use24Hour: true, expected: "Thirteen o'Clock" },
+            { tag: "quarter after 12", hour: 15, minute: 15, use24Hour: false, expected: "Quarter after Three" },
+            { tag: "quarter after 24", hour: 15, minute: 15, use24Hour: true, expected: "Quarter after Fifteen" },
+            { tag: "quarter til 12", hour: 15, minute: 45, use24Hour: false, expected: "Quarter 'til Four" },
+            { tag: "quarter til 24", hour: 15, minute: 45, use24Hour: true, expected: "Quarter 'til Sixteen" },
+            { tag: "thirteen til 12", hour: 15, minute: 47, use24Hour: false, expected: "Thirteen 'til Four" },
+            { tag: "thirteen til 24", hour: 15, minute: 47, use24Hour: true, expected: "Thirteen 'til Sixteen" },
+            { tag: "two after", hour: 4, minute: 2, use24Hour: false, expected: "Two after Four" },
+            { tag: "twenty-two after", hour: 8, minute: 22, use24Hour: false, expected: "Twenty-Two after Eight" },
+            { tag: "twenty-two before", hour: 8, minute: 38, use24Hour: false, expected: "Twenty-Two 'til Nine" },
+            { tag: "half past ordinary", hour: 8, minute: 30, use24Hour: false, expected: "Half past Eight" },
+            { tag: "half past eleven 12", hour: 23, minute: 30, use24Hour: false, expected: "Half past Eleven" },
+            { tag: "half past twenty-three 24", hour: 23, minute: 30, use24Hour: true, expected: "Half past Twenty-Three" },
+            { tag: "after midnight rollover 12", hour: 0, minute: 31, use24Hour: false, expected: "Twenty-Nine 'til One" },
+            { tag: "quarter til noon", hour: 11, minute: 45, use24Hour: false, expected: "Quarter 'til Noon" },
+            { tag: "quarter til noon 24", hour: 11, minute: 45, use24Hour: true, expected: "Quarter 'til Noon" },
+            { tag: "quarter after noon", hour: 12, minute: 15, use24Hour: true, expected: "Quarter after Noon" },
+            { tag: "half past noon", hour: 12, minute: 30, use24Hour: false, expected: "Half past Noon" },
+            { tag: "noon rollover", hour: 11, minute: 31, use24Hour: true, expected: "Twenty-Nine 'til Noon" },
+            { tag: "quarter til midnight", hour: 23, minute: 45, use24Hour: false, expected: "Quarter 'til Midnight" },
+            { tag: "quarter til midnight 24", hour: 23, minute: 45, use24Hour: true, expected: "Quarter 'til Midnight" },
+            { tag: "quarter after midnight", hour: 0, minute: 15, use24Hour: false, expected: "Quarter after Midnight" },
+            { tag: "half past midnight", hour: 0, minute: 30, use24Hour: true, expected: "Half past Midnight" },
+            { tag: "midnight rollover", hour: 23, minute: 31, use24Hour: false, expected: "Twenty-Nine 'til Midnight" },
+            { tag: "last minute 12", hour: 23, minute: 59, use24Hour: false, expected: "One 'til Midnight" },
+            { tag: "last minute 24", hour: 23, minute: 59, use24Hour: true, expected: "One 'til Midnight" }
         ]
     }
 
     function test_timeInWords(data) {
         const fixture = createClock(PlasmaCore.Types.Horizontal)
         const date = new Date(2026, 0, 1, data.hour, data.minute)
-        compare(fixture.clock.timeInWords(date, data.use24Hour), data.expected)
+        compare(fixture.clock.formatter.timeInWords(date, data.use24Hour), data.expected)
+    }
+
+    function test_allMinutesHaveCompleteText() {
+        const fixture = createClock(PlasmaCore.Types.Horizontal)
+        for (const use24Hour of [false, true]) {
+            for (let hour = 0; hour < 24; ++hour) {
+                for (let minute = 0; minute < 60; ++minute) {
+                    const text = fixture.clock.formatter.timeInWords(new Date(2026, 0, 1, hour, minute), use24Hour)
+                    verify(text.length > 0, `${hour}:${minute}`)
+                    verify(!/[{}]/.test(text), `${hour}:${minute}: ${text}`)
+                }
+            }
+        }
     }
 
     function test_liveTimeFormatChange() {

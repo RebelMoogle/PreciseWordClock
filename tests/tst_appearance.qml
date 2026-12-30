@@ -1,11 +1,12 @@
 import QtQuick
 import QtTest
-import "../package/contents/ui/Appearance.js" as Appearance
 import org.kde.plasma.components as PlasmaComponents
 
 TestCase {
     id: testCase
     name: "Appearance"
+
+    function i18nc(context, text) { return text }
 
     Component {
         id: settingsComponent
@@ -40,24 +41,6 @@ TestCase {
                 capitalization: Font.SmallCaps
             })
         }
-    }
-
-    function test_wordInitials_data() {
-        return [
-            { tag: "connecting words", input: "thirteen to nine", expected: "Thirteen to Nine" },
-            { tag: "til connector", input: "thirteen 'til four", expected: "Thirteen 'til Four" },
-            { tag: "quarter and named hour", input: "quarter 'til noon", expected: "Quarter 'til Noon" },
-            { tag: "midnight", input: "quarter after midnight", expected: "Quarter after Midnight" },
-            { tag: "half past", input: "Half past eight", expected: "Half past Eight" },
-            { tag: "hyphen", input: "twenty-one after eight", expected: "Twenty-One after Eight" },
-            { tag: "apostrophe", input: "eight o'clock", expected: "Eight o'Clock" },
-            { tag: "curly apostrophe", input: "eight o’clock", expected: "Eight o’Clock" },
-            { tag: "other connectors", input: "one before two of three", expected: "One before Two of Three" }
-        ];
-    }
-
-    function test_wordInitials(data) {
-        compare(Appearance.wordInitials(data.input), data.expected);
     }
 
     function test_smallCapsFontUpdates() {

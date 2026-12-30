@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
-import "Appearance.js" as Appearance
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.core as PlasmaCore
@@ -24,57 +23,7 @@ PlasmoidItem {
             ? PlasmaCore.Types.DefaultBackground : PlasmaCore.Types.NoBackground
     }
 
-    function integerToWords(value) {
-        const underTwenty = [
-            "zero", "one", "two", "three", "four",
-            "five", "six", "seven", "eight", "nine",
-            "ten", "eleven", "twelve", "thirteen", "fourteen",
-            "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"
-        ];
-        const tens = [
-            "", "", "twenty", "thirty", "forty",
-            "fifty", "sixty"
-        ];
-
-        if (!Number.isInteger(value) || value < 0 || value > 60)
-            throw new RangeError("Expected an integer from 0 through 60");
-
-        if (value < 20)
-            return underTwenty[value];
-
-        const remainder = value % 10;
-        const result = tens[Math.floor(value / 10)];
-
-        return remainder === 0
-            ? result
-            : `${result}-${underTwenty[remainder]}`;
-    }
-
-
-    function timeInWords(date, use24Hour) {
-        const minute = date.getMinutes();
-        const beforeHour = minute > 30;
-        const hour = (date.getHours() + (beforeHour ? 1 : 0)) % 24;
-        const namedHour = hour === 0 || hour === 12;
-        let hourText;
-        if (hour === 0) {
-            hourText = "midnight";
-        } else if (hour === 12) {
-            hourText = "noon";
-        } else {
-            const displayedHour = use24Hour ? hour : hour % 12;
-            hourText = integerToWords(displayedHour);
-        }
-
-        if (minute === 0)
-            return namedHour ? hourText : `${hourText} o'clock`;
-        if (minute === 30)
-            return `Half past ${hourText}`;
-
-        const distance = beforeHour ? 60 - minute : minute;
-        const minuteText = distance === 15 ? "quarter" : integerToWords(distance);
-        return `${minuteText} ${beforeHour ? "'til" : "after"} ${hourText}`;
-    }
+    readonly property ClockFormatter formatter: ClockFormatter {}
 
     preferredRepresentation: fullRepresentation
 
@@ -105,7 +54,7 @@ PlasmoidItem {
             anchors.centerIn: parent
             width: Math.min(implicitWidth, parent.width)
             height: Math.min(implicitHeight, parent.height)
-            text: Appearance.wordInitials(root.timeInWords(root.currentTime, root.config.use24Hour))
+            text: root.formatter.timeInWords(root.currentTime, root.config.use24Hour)
             textFormat: Text.PlainText
             color: root.config.useSystemTextColor
                 ? Kirigami.Theme.textColor
