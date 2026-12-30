@@ -21,6 +21,8 @@ TestCase {
             "clock template before": "{number} vor {next}",
             "clock exact hour one": "Ein",
             "clock number 1": "Eins",
+            "clock minute number 1": "Eins",
+            "clock minute number 21": "Einundzwanzig",
             "clock number 4": "Vier",
             "clock number 7": "Sieben",
             "clock number 9": "Neun",
@@ -112,6 +114,7 @@ TestCase {
             { tag: "quarter before sixteen", hour: 15, minute: 45, mode: true, expected: "Viertel vor Sechzehn" },
             { tag: "before one", hour: 12, minute: 30, mode: false, expected: "halb Eins" },
             { tag: "seven after four", hour: 4, minute: 7, mode: false, expected: "Sieben nach Vier" },
+            { tag: "twenty-one after four", hour: 4, minute: 21, mode: false, expected: "Einundzwanzig nach Vier" },
             { tag: "thirteen before four", hour: 15, minute: 47, mode: false, expected: "Dreizehn vor Vier" },
             { tag: "twenty-nine before nine", hour: 8, minute: 31, mode: false, expected: "Neunundzwanzig vor Neun" }
         ]
@@ -123,7 +126,7 @@ TestCase {
         compare(component.status, Component.Ready, component.errorString())
         const clock = createTemporaryObject(component, testCase, { config: settings, formFactor: 0 })
         verify(clock !== null, component.errorString())
-        compare(clock.timeInWords(new Date(2026, 0, 1, data.hour, data.minute), data.mode), data.expected)
+        compare(clock.formatter.timeInWords(new Date(2026, 0, 1, data.hour, data.minute), data.mode), data.expected)
     }
 
     function test_liveFormatAndSmallCaps() {

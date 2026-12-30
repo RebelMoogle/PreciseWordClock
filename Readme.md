@@ -22,7 +22,7 @@ Examples of the current output:
 | 15:45 | `Quarter 'til Four` | `Quarter 'til Sixteen` |
 | 23:59 | `One 'til Midnight` | `One 'til Midnight` |
 
-The widget reads the system's local time every second. It defaults to 12-hour wording without an AM/PM indicator; 24-hour wording is available in settings. In English, noon and midnight are named in both modes, including in phrases referring to those hours. English, French, and German are available; the widget follows Plasma's language preferences and falls back to English where no translation is available. The examples above show English.
+The widget reads the system's local time every second. It defaults to 12-hour wording without an AM/PM indicator; 24-hour wording is available in settings. In English, noon and midnight are named in both modes, including in phrases referring to those hours. English, French, German, and Spanish are available; the widget follows Plasma's language preferences and falls back to English where no translation is available. The examples above show English.
 
 Text uses Qt small caps. Translators control which letters are full-size; the appearance depends on the selected font and writing system.
 
@@ -111,7 +111,7 @@ The source language is English. Translations are UTF-8 gettext PO files in `tran
    ```
 
 2. Edit the PO file with a PO editor or a text editor. Translate the widget name and description, configuration strings, and clock messages. Each entry has a context; comments and the English text describe clock templates. Retain Qt placeholders such as `%1`.
-3. Translate the shared `clock number` words, used for both hours and minute distances. The singular and plural hour forms wrap an hour word in `{number}` and can add a unit, as in French `une heure` and `deux heures`; noon and midnight do not use these forms. For clock templates, `{current}` and `{next}` refer to hour words; German, for example, translates `Half past {current}` as `halb {next}`. A separate half-hour template is used when the current hour is noon or midnight, for languages such as French that require different agreement. The exact-hour template must use `{current}` only. The before/after templates must also include `{number}`, the minute distance. Translate the separate exact-one, noon, and midnight forms too. Give words and templates the desired casing for small caps. The same templates are used for 12- and 24-hour mode; test both.
+3. Translate the shared `clock number` words, used for hours and most minute distances. Separate minute forms for one and twenty-one accommodate different grammatical gender, as in Spanish `una` for an hour versus `un minuto`. Singular and plural hour and minute forms wrap their word in `{number}` and can add a unit or other necessary words; noon and midnight do not use the hour forms. For clock templates, `{current}` and `{next}` refer to hour words; German, for example, translates `Half past {current}` as `halb {next}`. A separate half-hour template is used when the current hour is noon or midnight, for languages such as French that require different agreement. The exact-hour template must use `{current}` only. The before/after templates must also include `{number}`, the minute distance. Translate the separate exact-one, noon, and midnight forms too. Give words and templates the desired casing for small caps. The same templates are used for 12- and 24-hour mode; test both.
 4. Run `python3 tools/translations.py check` and `python3 tools/translations.py build`. All clock entries must be translated and non-fuzzy if any are translated; an entirely untranslated clock can fall back to another preferred language or English. UI strings may be left untranslated. The check rejects missing clock entries, invalid hour tokens, and changed UI placeholders.
 5. Install or upgrade the built archive, then preview it in a fresh process. For example, with the German locale installed:
 
@@ -124,15 +124,16 @@ The source language is English. Translations are UTF-8 gettext PO files in `tran
 
 Widget and settings source messages and their contextual translation calls live in `package/contents/ui/Strings.qml`; use its named helpers from other QML files. The widget-picker name and description remain in `package/metadata.json`, which Plasma also needs for direct source-package installation.
 
-After changing source messages, run `python3 tools/translations.py update` to regenerate the POT and merge existing catalogs, then review changed and untranslated entries. The build compiles each PO into the package and generates localized metadata from the same catalog; generated MO files are not committed. Shared number words and templates may not express every language's inflections or conventions. If needed, discuss formatter changes rather than forcing an incorrect translation. French and German wording should be reviewed by native speakers.
+After changing source messages, run `python3 tools/translations.py update` to regenerate the POT and merge existing catalogs, then review changed and untranslated entries. The build compiles each PO into the package and generates localized metadata from the same catalog; generated MO files are not committed. Shared number words and templates may not express every language's inflections or conventions. If needed, discuss formatter changes rather than forcing an incorrect translation. French, German, and Spanish wording should be reviewed by native speakers.
 
 ### Source layout
 
 | Path | Purpose |
 | --- | --- |
 | `package/metadata.json` | Widget identity, version, description, and Plasma compatibility |
-| `package/contents/ui/main.qml` | Time wording logic, timer, and displayed label |
-| `package/contents/ui/Strings.qml` | Contextual clock and settings strings |
+| `package/contents/ui/main.qml` | Timer and displayed label |
+| `package/contents/ui/ClockFormatter.qml` | Time wording and template substitution |
+| `package/contents/ui/Strings.qml` | Contextual clock and settings strings and localized hour/minute conversion |
 | `package/contents/ui/configAppearance.qml` | Appearance settings UI |
 | `package/contents/config/config.qml` | Registers the Appearance configuration page |
 | `package/contents/config/main.xml` | Configuration keys, types, and defaults |
@@ -163,6 +164,7 @@ Lint the QML with Qt 6 tooling:
 
 ```sh
 qmllint package/contents/ui/Strings.qml \
+  package/contents/ui/ClockFormatter.qml \
   package/contents/ui/main.qml \
   package/contents/ui/configAppearance.qml \
   package/contents/config/config.qml
@@ -173,7 +175,7 @@ If the linter reports missing KDE imports, check that the development QML module
 Manual checks:
 
 1. Start the preview and confirm the wording matches the current local time. Leave it open across a minute boundary and verify it updates.
-2. Check exact-hour, quarter-hour, half-hour, before/after-half-hour, noon, and midnight wording against the examples above (the table shows wording before small-cap presentation). To exercise these without changing the system clock, temporarily pass a fixed local date such as `new Date(2026, 0, 1, 8, 47)` to `timeInWords()` in the label binding. Restore `root.currentTime` afterwards.
+2. Check exact-hour, quarter-hour, half-hour, before/after-half-hour, noon, and midnight wording against the examples above (the table shows wording before small-cap presentation). To exercise these without changing the system clock, temporarily pass a fixed local date such as `new Date(2026, 0, 1, 8, 47)` to `root.formatter.timeInWords()` in the label binding. Restore `root.currentTime` afterwards.
 3. Open configuration and check the time format and background toggles, font selection/reset, weight, italic, explicit/default font size, system/custom text color, and shadow settings. Apply changes and verify the display, including that the time format persists after reopening configuration. Test offsets in both directions and check for clipped shadows at high softness.
 4. Test the installed widget on the desktop and on horizontal and vertical panels, including beside other widgets. Check that changing the time text or shadow does not cause overlap. Log out and back in with the configured widget still present, then confirm its appearance settings persist. Removing and re-adding a widget can create a new instance with default settings.
 5. Inspect viewer output for QML errors, and restore any temporary test edits before committing.

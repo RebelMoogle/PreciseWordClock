@@ -163,6 +163,28 @@ msgid "Twenty-Nine"
 msgstr ""
 
 #: package/contents/ui/Strings.qml
+msgctxt "clock minute number 1"
+msgid "One"
+msgstr ""
+
+#: package/contents/ui/Strings.qml
+msgctxt "clock minute number 21"
+msgid "Twenty-One"
+msgstr ""
+
+#. i18n: {number} is the minute distance one; include a unit if needed.
+#: package/contents/ui/Strings.qml
+msgctxt "clock minute singular"
+msgid "{number}"
+msgstr ""
+
+#. i18n: {number} is a minute distance greater than one; include a unit if needed.
+#: package/contents/ui/Strings.qml
+msgctxt "clock minute plural"
+msgid "{number}"
+msgstr ""
+
+#: package/contents/ui/Strings.qml
 msgctxt "clock exact midnight"
 msgid "Midnight"
 msgstr ""

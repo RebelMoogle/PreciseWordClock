@@ -115,7 +115,7 @@ TestCase {
     function test_timeInWords(data) {
         const fixture = createClock(PlasmaCore.Types.Horizontal)
         const date = new Date(2026, 0, 1, data.hour, data.minute)
-        compare(fixture.clock.timeInWords(date, data.use24Hour), data.expected)
+        compare(fixture.clock.formatter.timeInWords(date, data.use24Hour), data.expected)
     }
 
     function test_allMinutesHaveCompleteText() {
@@ -123,7 +123,7 @@ TestCase {
         for (const use24Hour of [false, true]) {
             for (let hour = 0; hour < 24; ++hour) {
                 for (let minute = 0; minute < 60; ++minute) {
-                    const text = fixture.clock.timeInWords(new Date(2026, 0, 1, hour, minute), use24Hour)
+                    const text = fixture.clock.formatter.timeInWords(new Date(2026, 0, 1, hour, minute), use24Hour)
                     verify(text.length > 0, `${hour}:${minute}`)
                     verify(!/[{}]/.test(text), `${hour}:${minute}: ${text}`)
                 }

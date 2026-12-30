@@ -23,52 +23,7 @@ PlasmoidItem {
             ? PlasmaCore.Types.DefaultBackground : PlasmaCore.Types.NoBackground
     }
 
-    readonly property Strings strings: Strings {}
-
-    function numberText(value) {
-        return root.strings.number(value);
-    }
-
-    function hourText(hour, use24Hour, exact) {
-        if (hour === 0)
-            return exact ? root.strings.exactMidnight() : root.strings.relativeMidnight();
-        if (hour === 12)
-            return exact ? root.strings.exactNoon() : root.strings.relativeNoon();
-        const displayed = use24Hour ? hour : hour % 12;
-        const word = exact && displayed === 1
-            ? root.strings.exactOne() : root.numberText(displayed);
-        const template = displayed === 1 ? root.strings.singularHour() : root.strings.pluralHour();
-        return template.replace("{number}", word);
-    }
-
-    function timeInWords(date, use24Hour) {
-        const hour = date.getHours();
-        const minute = date.getMinutes();
-        if (minute === 0 && (hour === 0 || hour === 12))
-            return root.hourText(hour, use24Hour, true);
-
-        let template;
-        if (minute === 0) {
-            template = root.strings.exactHour();
-        } else if (minute === 15) {
-            template = root.strings.quarterAfter();
-        } else if (minute === 30) {
-            template = hour === 0 || hour === 12
-                ? root.strings.halfNoonMidnight() : root.strings.half();
-        } else if (minute === 45) {
-            template = root.strings.quarterBefore();
-        } else if (minute < 30) {
-            template = root.strings.after();
-        } else {
-            template = root.strings.before();
-        }
-        return template.replace(/\{(number|current|next)\}/g, function(token, which) {
-            if (which === "number")
-                return root.numberText(minute < 30 ? minute : 60 - minute);
-            const target = which === "current" ? hour : (hour + 1) % 24;
-            return root.hourText(target, use24Hour, minute === 0 && which === "current");
-        });
-    }
+    readonly property ClockFormatter formatter: ClockFormatter {}
 
     preferredRepresentation: fullRepresentation
 
@@ -99,7 +54,7 @@ PlasmoidItem {
             anchors.centerIn: parent
             width: Math.min(implicitWidth, parent.width)
             height: Math.min(implicitHeight, parent.height)
-            text: root.timeInWords(root.currentTime, root.config.use24Hour)
+            text: root.formatter.timeInWords(root.currentTime, root.config.use24Hour)
             textFormat: Text.PlainText
             color: root.config.useSystemTextColor
                 ? Kirigami.Theme.textColor

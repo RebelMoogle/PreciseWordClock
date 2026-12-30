@@ -89,14 +89,21 @@ class TranslationTests(unittest.TestCase):
         self.validate_modified(
             'msgctxt "clock hour singular"\nmsgid "{number}"\nmsgstr "{number}"',
             'msgctxt "clock hour singular"\nmsgid "{number}"\nmsgstr "{number} {number}"',
-            "invalid hour unit token",
+            "invalid unit token",
         )
 
     def test_hour_unit_rejects_hour_tokens(self):
         self.validate_modified(
             'msgctxt "clock hour plural"\nmsgid "{number}"\nmsgstr "{number}"',
             'msgctxt "clock hour plural"\nmsgid "{number}"\nmsgstr "{current}"',
-            "invalid hour unit token",
+            "invalid unit token",
+        )
+
+    def test_minute_unit_requires_one_number_token(self):
+        self.validate_modified(
+            'msgctxt "clock minute plural"\nmsgid "{number}"\nmsgstr "{number}"',
+            'msgctxt "clock minute plural"\nmsgid "{number}"\nmsgstr "{number} {number}"',
+            "invalid unit token",
         )
 
     def test_translation_calls_outside_provider_are_rejected(self):
@@ -118,7 +125,11 @@ class TranslationTests(unittest.TestCase):
                         translations.check_source(source)
 
     def test_qml_test_translations_match_the_catalog(self):
-        for test_file, locale in (("tst_localization.qml", "de"), ("tst_french.qml", "fr")):
+        for test_file, locale in (
+            ("tst_localization.qml", "de"),
+            ("tst_french.qml", "fr"),
+            ("tst_spanish.qml", "es"),
+        ):
             with self.subTest(locale=locale):
                 qml = (ROOT / "tests" / test_file).read_text(encoding="utf-8")
                 mocked = dict(re.findall(r'"((?:clock |@)[^"]+)": "([^"]+)"', qml))
@@ -131,14 +142,15 @@ class TranslationTests(unittest.TestCase):
                 for context, value in mocked.items():
                     self.assertEqual(value, catalog[context], context)
 
-    def test_french_catalog_is_complete(self):
-        french = translations.read_po(ROOT / "translations" / "fr.po")
-        for key in self.template:
-            with self.subTest(context=key[0]):
-                self.assertIn(key, french)
-                value, fuzzy = french[key]
-                self.assertTrue(value)
-                self.assertFalse(fuzzy)
+    def test_french_and_spanish_catalogs_are_complete(self):
+        for locale in ("fr", "es"):
+            catalog = translations.read_po(ROOT / "translations" / f"{locale}.po")
+            for key in self.template:
+                with self.subTest(locale=locale, context=key[0]):
+                    self.assertIn(key, catalog)
+                    value, fuzzy = catalog[key]
+                    self.assertTrue(value)
+                    self.assertFalse(fuzzy)
 
     def test_catalog_and_package(self):
         translations.check()
@@ -150,13 +162,21 @@ class TranslationTests(unittest.TestCase):
                 names = archive.namelist()
                 self.assertIn("contents/ui/main.qml", names)
                 self.assertIn("contents/ui/Strings.qml", names)
+                self.assertIn("contents/ui/ClockFormatter.qml", names)
                 self.assertFalse(any(name.startswith("package/") for name in names))
                 plugin = json.loads(archive.read("metadata.json"))["KPlugin"]
                 self.assertEqual(plugin["Name[de]"], "Präzise Wortuhr")
                 self.assertEqual(plugin["Description[de]"], "Zeigt die aktuelle Uhrzeit in Worten an")
                 self.assertEqual(plugin["Name[fr]"], "Horloge précise en toutes lettres")
                 self.assertEqual(plugin["Description[fr]"], "Affiche l’heure actuelle en toutes lettres")
+                self.assertEqual(plugin["Name[es]"], "Reloj preciso en palabras")
+                self.assertEqual(plugin["Description[es]"], "Muestra la hora actual en palabras")
                 domain = "plasma_applet_" + plugin["Id"]
+                spanish_mo = archive.read(f"contents/locale/es/LC_MESSAGES/{domain}.mo")
+                spanish = gettext.GNUTranslations(io.BytesIO(spanish_mo))
+                self.assertEqual(spanish.pgettext("clock hour singular", "{number}"), "Es la {number}")
+                self.assertEqual(spanish.pgettext("clock minute number 21", "Twenty-One"), "veintiún")
+                self.assertEqual(spanish.pgettext("clock minute plural", "{number}"), "{number} minutos")
                 french_mo = archive.read(f"contents/locale/fr/LC_MESSAGES/{domain}.mo")
                 french = gettext.GNUTranslations(io.BytesIO(french_mo))
                 self.assertEqual(french.pgettext("clock hour singular", "{number}"), "{number} heure")

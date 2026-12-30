@@ -40,45 +40,66 @@ QtObject {
         return translate();
     }
 
-    function exactMidnight() { return i18nc("clock exact midnight", "Midnight"); }
-    function relativeMidnight() { return i18nc("clock relative midnight", "Midnight"); }
-    function exactNoon() { return i18nc("clock exact noon", "Noon"); }
-    function relativeNoon() { return i18nc("clock relative noon", "Noon"); }
-    function exactOne() { return i18nc("clock exact hour one", "One"); }
+    function minuteText(value) {
+        const word = value === 1 ? i18nc("clock minute number 1", "One")
+            : value === 21 ? i18nc("clock minute number 21", "Twenty-One")
+            : number(value);
+        let template;
+        if (value === 1) {
+            // i18n: {number} is the minute distance one; include a unit if needed.
+            template = i18nc("clock minute singular", "{number}");
+        } else {
+            // i18n: {number} is a minute distance greater than one; include a unit if needed.
+            template = i18nc("clock minute plural", "{number}");
+        }
+        return template.replace("{number}", word);
+    }
 
-    function singularHour() {
-        // i18n: {number} is the hour word for one; include a unit if needed.
-        return i18nc("clock hour singular", "{number}");
+    function hourText(hour, use24Hour, exact) {
+        if (hour === 0)
+            return exact ? i18nc("clock exact midnight", "Midnight")
+                         : i18nc("clock relative midnight", "Midnight");
+        if (hour === 12)
+            return exact ? i18nc("clock exact noon", "Noon")
+                         : i18nc("clock relative noon", "Noon");
+        const displayed = use24Hour ? hour : hour % 12;
+        const word = exact && displayed === 1
+            ? i18nc("clock exact hour one", "One") : number(displayed);
+        let template;
+        if (displayed === 1) {
+            // i18n: {number} is the hour word for one; include a unit if needed.
+            template = i18nc("clock hour singular", "{number}");
+        } else {
+            // i18n: {number} is an hour word greater than one; include a unit if needed.
+            template = i18nc("clock hour plural", "{number}");
+        }
+        return template.replace("{number}", word);
     }
-    function pluralHour() {
-        // i18n: {number} is an hour word greater than one; include a unit if needed.
-        return i18nc("clock hour plural", "{number}");
-    }
-    function exactHour() {
-        // i18n: {current} is the exact hour.
-        return i18nc("clock template exact hour", "{current} o'Clock");
-    }
-    function quarterAfter() {
-        // i18n: {current} and {next} are hour words; choose the appropriate hour.
-        return i18nc("clock template quarter after", "Quarter after {current}");
-    }
-    function half() {
-        // i18n: {current} and {next} are hour words; choose the appropriate hour.
-        return i18nc("clock template half", "Half past {current}");
-    }
-    function halfNoonMidnight() {
-        // i18n: The current hour is noon or midnight; {next} is the following hour.
-        return i18nc("clock template half noon midnight", "Half past {current}");
-    }
-    function quarterBefore() {
-        // i18n: {current} and {next} are hour words; choose the appropriate hour.
-        return i18nc("clock template quarter before", "Quarter 'til {next}");
-    }
-    function after() {
-        // i18n: {number} is the minute distance; {current} and {next} are hour words.
-        return i18nc("clock template after", "{number} after {current}");
-    }
-    function before() {
+    function clockTemplate(hour, minute) {
+        if (minute === 0) {
+            // i18n: {current} is the exact hour.
+            return i18nc("clock template exact hour", "{current} o'Clock");
+        }
+        if (minute === 15) {
+            // i18n: {current} and {next} are hour words; choose the appropriate hour.
+            return i18nc("clock template quarter after", "Quarter after {current}");
+        }
+        if (minute === 30) {
+            if (hour !== 0 && hour !== 12) {
+                // i18n: {current} and {next} are hour words; choose the appropriate hour.
+                return i18nc("clock template half", "Half past {current}");
+            }
+            // i18n: The current hour is noon or midnight; {next} is the following hour.
+            return i18nc("clock template half noon midnight", "Half past {current}");
+        }
+        if (minute === 45) {
+            // i18n: {current} and {next} are hour words; choose the appropriate hour.
+            return i18nc("clock template quarter before", "Quarter 'til {next}");
+        }
+        if (minute < 30) {
+            // i18n: {number} is the minute distance; {current} and {next} are hour words.
+            return i18nc("clock template after", "{number} after {current}");
+        }
         // i18n: {number} is the minute distance; {current} and {next} are hour words.
         return i18nc("clock template before", "{number} 'til {next}");
     }

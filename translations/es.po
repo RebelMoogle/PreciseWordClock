@@ -1,0 +1,294 @@
+# Spanish translations for Precise Word Clock.
+# This file is distributed under the same license as the Precise Word Clock package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Precise Word Clock\n"
+"Report-Msgid-Bugs-To: https://github.com/RebelMoogle/PreciseWordClock/issues\n"
+"PO-Revision-Date: 2026-12-30 00:00+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "clock number 1"
+msgid "One"
+msgstr "una"
+
+msgctxt "clock number 2"
+msgid "Two"
+msgstr "dos"
+
+msgctxt "clock number 3"
+msgid "Three"
+msgstr "tres"
+
+msgctxt "clock number 4"
+msgid "Four"
+msgstr "cuatro"
+
+msgctxt "clock number 5"
+msgid "Five"
+msgstr "cinco"
+
+msgctxt "clock number 6"
+msgid "Six"
+msgstr "seis"
+
+msgctxt "clock number 7"
+msgid "Seven"
+msgstr "siete"
+
+msgctxt "clock number 8"
+msgid "Eight"
+msgstr "ocho"
+
+msgctxt "clock number 9"
+msgid "Nine"
+msgstr "nueve"
+
+msgctxt "clock number 10"
+msgid "Ten"
+msgstr "diez"
+
+msgctxt "clock number 11"
+msgid "Eleven"
+msgstr "once"
+
+msgctxt "clock number 12"
+msgid "Twelve"
+msgstr "doce"
+
+msgctxt "clock number 13"
+msgid "Thirteen"
+msgstr "trece"
+
+msgctxt "clock number 14"
+msgid "Fourteen"
+msgstr "catorce"
+
+msgctxt "clock number 15"
+msgid "Fifteen"
+msgstr "quince"
+
+msgctxt "clock number 16"
+msgid "Sixteen"
+msgstr "dieciséis"
+
+msgctxt "clock number 17"
+msgid "Seventeen"
+msgstr "diecisiete"
+
+msgctxt "clock number 18"
+msgid "Eighteen"
+msgstr "dieciocho"
+
+msgctxt "clock number 19"
+msgid "Nineteen"
+msgstr "diecinueve"
+
+msgctxt "clock number 20"
+msgid "Twenty"
+msgstr "veinte"
+
+msgctxt "clock number 21"
+msgid "Twenty-One"
+msgstr "veintiuna"
+
+msgctxt "clock number 22"
+msgid "Twenty-Two"
+msgstr "veintidós"
+
+msgctxt "clock number 23"
+msgid "Twenty-Three"
+msgstr "veintitrés"
+
+msgctxt "clock number 24"
+msgid "Twenty-Four"
+msgstr "veinticuatro"
+
+msgctxt "clock number 25"
+msgid "Twenty-Five"
+msgstr "veinticinco"
+
+msgctxt "clock number 26"
+msgid "Twenty-Six"
+msgstr "veintiséis"
+
+msgctxt "clock number 27"
+msgid "Twenty-Seven"
+msgstr "veintisiete"
+
+msgctxt "clock number 28"
+msgid "Twenty-Eight"
+msgstr "veintiocho"
+
+msgctxt "clock number 29"
+msgid "Twenty-Nine"
+msgstr "veintinueve"
+
+msgctxt "clock minute number 1"
+msgid "One"
+msgstr "un"
+
+msgctxt "clock minute number 21"
+msgid "Twenty-One"
+msgstr "veintiún"
+
+msgctxt "clock minute singular"
+msgid "{number}"
+msgstr "{number} minuto"
+
+msgctxt "clock minute plural"
+msgid "{number}"
+msgstr "{number} minutos"
+
+msgctxt "clock exact midnight"
+msgid "Midnight"
+msgstr "Medianoche"
+
+msgctxt "clock relative midnight"
+msgid "Midnight"
+msgstr "Son las doce"
+
+msgctxt "clock exact noon"
+msgid "Noon"
+msgstr "Mediodía"
+
+msgctxt "clock relative noon"
+msgid "Noon"
+msgstr "Son las doce"
+
+msgctxt "clock exact hour one"
+msgid "One"
+msgstr "una"
+
+msgctxt "clock hour singular"
+msgid "{number}"
+msgstr "Es la {number}"
+
+msgctxt "clock hour plural"
+msgid "{number}"
+msgstr "Son las {number}"
+
+msgctxt "clock template exact hour"
+msgid "{current} o'Clock"
+msgstr "{current}"
+
+msgctxt "clock template quarter after"
+msgid "Quarter after {current}"
+msgstr "{current} y cuarto"
+
+msgctxt "clock template half"
+msgid "Half past {current}"
+msgstr "{current} y media"
+
+msgctxt "clock template half noon midnight"
+msgid "Half past {current}"
+msgstr "{current} y media"
+
+msgctxt "clock template quarter before"
+msgid "Quarter 'til {next}"
+msgstr "{next} menos cuarto"
+
+msgctxt "clock template after"
+msgid "{number} after {current}"
+msgstr "{current} y {number}"
+
+msgctxt "clock template before"
+msgid "{number} 'til {next}"
+msgstr "{next} menos {number}"
+
+msgctxt "@title configuration page"
+msgid "Appearance"
+msgstr "Apariencia"
+
+msgctxt "@label clock hour format"
+msgid "Time format:"
+msgstr "Formato de hora:"
+
+msgctxt "@option:check clock hour format"
+msgid "Use 24-hour time"
+msgstr "Usar formato de 24 horas"
+
+msgctxt "@label widget background"
+msgid "Background:"
+msgstr "Fondo:"
+
+msgctxt "@option:check widget background"
+msgid "Show widget background"
+msgstr "Mostrar el fondo del widget"
+
+msgctxt "@label clock font"
+msgid "Font:"
+msgstr "Tipo de letra:"
+
+msgctxt "@item default font family"
+msgid "System default"
+msgstr "Predeterminado del sistema"
+
+msgctxt "@action reset font settings"
+msgid "Use system default"
+msgstr "Usar los valores predeterminados del sistema"
+
+msgctxt "@label clock font size"
+msgid "Font size:"
+msgstr "Tamaño de letra:"
+
+msgctxt "@item default font size"
+msgid "System default"
+msgstr "Predeterminado del sistema"
+
+msgctxt "@label clock text color"
+msgid "Text color:"
+msgstr "Color del texto:"
+
+msgctxt "@option:check use theme text color"
+msgid "Use system color"
+msgstr "Usar el color del sistema"
+
+msgctxt "@label custom clock text color"
+msgid "Custom text color:"
+msgstr "Color personalizado del texto:"
+
+msgctxt "@label clock text shadow"
+msgid "Shadow:"
+msgstr "Sombra:"
+
+msgctxt "@option:check text shadow"
+msgid "Show text shadow"
+msgstr "Mostrar la sombra del texto"
+
+msgctxt "@label text shadow color"
+msgid "Shadow color:"
+msgstr "Color de la sombra:"
+
+msgctxt "@label horizontal shadow displacement in pixels"
+msgid "Shadow horizontal offset (px):"
+msgstr "Desplazamiento horizontal de la sombra (px):"
+
+msgctxt "@label vertical shadow displacement in pixels"
+msgid "Shadow vertical offset (px):"
+msgstr "Desplazamiento vertical de la sombra (px):"
+
+msgctxt "@label text shadow softness"
+msgid "Shadow softness:"
+msgstr "Suavidad de la sombra:"
+
+msgctxt "@info:tooltip shadow softness percentage; %1 is the value"
+msgid "%1%"
+msgstr "%1 %"
+
+msgctxt "@title:window font selection dialog"
+msgid "Choose a font"
+msgstr "Elegir tipo de letra"
+
+msgctxt "widget picker name"
+msgid "Precise Word Clock"
+msgstr "Reloj preciso en palabras"
+
+msgctxt "widget picker description"
+msgid "Displays the current time in words"
+msgstr "Muestra la hora actual en palabras"

@@ -145,9 +145,12 @@ def validate_catalog(path, template_entries):
         stripped = TOKEN_PATTERN.sub("", value)
         if "{" in stripped or "}" in stripped:
             raise ValueError(f"{path.name}: invalid token in {context}")
-        if context in ("clock hour singular", "clock hour plural"):
+        if context in (
+            "clock hour singular", "clock hour plural",
+            "clock minute singular", "clock minute plural",
+        ):
             if value.count("{number}") != 1 or HOUR_TOKEN_PATTERN.search(value):
-                raise ValueError(f"{path.name}: invalid hour unit token in {context}")
+                raise ValueError(f"{path.name}: invalid unit token in {context}")
         elif context.startswith("clock template "):
             if not HOUR_TOKEN_PATTERN.search(value):
                 raise ValueError(f"{path.name}: missing hour token in {context}")

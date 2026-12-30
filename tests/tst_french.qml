@@ -15,6 +15,8 @@ TestCase {
             "clock number 13": "treize",
             "clock number 16": "seize",
             "clock number 21": "vingt et une",
+            "clock minute number 1": "une",
+            "clock minute number 21": "vingt et une",
             "clock number 23": "vingt-trois",
             "clock number 29": "vingt-neuf",
             "clock exact hour one": "une",
@@ -33,25 +35,6 @@ TestCase {
             "clock template before": "Il est {next} moins {number}"
         }
         return french[context] || text
-    }
-
-    Component {
-        id: settingsComponent
-        QtObject {
-            property bool use24Hour: false
-            property bool showBackground: false
-            property bool shadowEnabled: false
-            property int shadowBlur: 30
-            property int shadowOffsetX: 2
-            property int shadowOffsetY: 2
-            property color shadowColor: "black"
-            property bool useSystemTextColor: true
-            property color textColor: "white"
-            property string fontFamily: ""
-            property int fontSize: 0
-            property int fontWeight: Font.Normal
-            property int fontItalic: -1
-        }
     }
 
     function test_wording_data() {
@@ -78,11 +61,10 @@ TestCase {
     }
 
     function test_wording(data) {
-        const settings = createTemporaryObject(settingsComponent, testCase)
-        const component = Qt.createComponent("../package/contents/ui/main.qml")
+        const component = Qt.createComponent("../package/contents/ui/ClockFormatter.qml")
         compare(component.status, Component.Ready, component.errorString())
-        const clock = createTemporaryObject(component, testCase, { config: settings, formFactor: 0 })
-        verify(clock !== null, component.errorString())
-        compare(clock.timeInWords(new Date(2026, 0, 1, data.hour, data.minute), data.mode), data.expected)
+        const formatter = createTemporaryObject(component, testCase)
+        verify(formatter !== null, component.errorString())
+        compare(formatter.timeInWords(new Date(2026, 0, 1, data.hour, data.minute), data.mode), data.expected)
     }
 }
