@@ -16,316 +16,316 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: package/contents/config/config.qml
-msgctxt "@title configuration page"
-msgid "Appearance"
-msgstr "Erscheinungsbild"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@label clock hour format"
-msgid "Time format:"
-msgstr "Zeitformat:"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@option:check clock hour format"
-msgid "Use 24-hour time"
-msgstr "24-Stunden-Format verwenden"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@label widget background"
-msgid "Background:"
-msgstr "Hintergrund:"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@option:check widget background"
-msgid "Show widget background"
-msgstr "Hintergrund des Miniprogramms anzeigen"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@label clock font"
-msgid "Font:"
-msgstr "Schriftart:"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@item default font family"
-msgid "System default"
-msgstr "Systemstandard"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@action reset font settings"
-msgid "Use system default"
-msgstr "Systemstandard verwenden"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@label clock font size"
-msgid "Font size:"
-msgstr "Schriftgröße:"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@item default font size"
-msgid "System default"
-msgstr "Systemstandard"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@label clock text color"
-msgid "Text color:"
-msgstr "Textfarbe:"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@option:check use theme text color"
-msgid "Use system color"
-msgstr "Systemfarbe verwenden"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@label custom clock text color"
-msgid "Custom text color:"
-msgstr "Eigene Textfarbe:"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@label clock text shadow"
-msgid "Shadow:"
-msgstr "Schatten:"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@option:check text shadow"
-msgid "Show text shadow"
-msgstr "Textschatten anzeigen"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@label text shadow color"
-msgid "Shadow color:"
-msgstr "Schattenfarbe:"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@label horizontal shadow displacement in pixels"
-msgid "Shadow horizontal offset (px):"
-msgstr "Horizontaler Schattenversatz (px):"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@label vertical shadow displacement in pixels"
-msgid "Shadow vertical offset (px):"
-msgstr "Vertikaler Schattenversatz (px):"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@label text shadow softness"
-msgid "Shadow softness:"
-msgstr "Schattenweichheit:"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@info:tooltip shadow softness percentage; %1 is the value"
-msgid "%1%"
-msgstr "%1 %"
-
-#: package/contents/ui/configAppearance.qml
-msgctxt "@title:window font selection dialog"
-msgid "Choose a font"
-msgstr "Schriftart auswählen"
-
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 1"
 msgid "One"
 msgstr "Eins"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 2"
 msgid "Two"
 msgstr "Zwei"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 3"
 msgid "Three"
 msgstr "Drei"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 4"
 msgid "Four"
 msgstr "Vier"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 5"
 msgid "Five"
 msgstr "Fünf"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 6"
 msgid "Six"
 msgstr "Sechs"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 7"
 msgid "Seven"
 msgstr "Sieben"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 8"
 msgid "Eight"
 msgstr "Acht"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 9"
 msgid "Nine"
 msgstr "Neun"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 10"
 msgid "Ten"
 msgstr "Zehn"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 11"
 msgid "Eleven"
 msgstr "Elf"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 12"
 msgid "Twelve"
 msgstr "Zwölf"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 13"
 msgid "Thirteen"
 msgstr "Dreizehn"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 14"
 msgid "Fourteen"
 msgstr "Vierzehn"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 15"
 msgid "Fifteen"
 msgstr "Fünfzehn"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 16"
 msgid "Sixteen"
 msgstr "Sechzehn"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 17"
 msgid "Seventeen"
 msgstr "Siebzehn"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 18"
 msgid "Eighteen"
 msgstr "Achtzehn"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 19"
 msgid "Nineteen"
 msgstr "Neunzehn"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 20"
 msgid "Twenty"
 msgstr "Zwanzig"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 21"
 msgid "Twenty-One"
 msgstr "Einundzwanzig"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 22"
 msgid "Twenty-Two"
 msgstr "Zweiundzwanzig"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 23"
 msgid "Twenty-Three"
 msgstr "Dreiundzwanzig"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 24"
 msgid "Twenty-Four"
 msgstr "Vierundzwanzig"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 25"
 msgid "Twenty-Five"
 msgstr "Fünfundzwanzig"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 26"
 msgid "Twenty-Six"
 msgstr "Sechsundzwanzig"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 27"
 msgid "Twenty-Seven"
 msgstr "Siebenundzwanzig"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 28"
 msgid "Twenty-Eight"
 msgstr "Achtundzwanzig"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 29"
 msgid "Twenty-Nine"
 msgstr "Neunundzwanzig"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock exact midnight"
 msgid "Midnight"
 msgstr "Mitternacht"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock relative midnight"
 msgid "Midnight"
 msgstr "Zwölf"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock exact noon"
 msgid "Noon"
 msgstr "Mittag"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock relative noon"
 msgid "Noon"
 msgstr "Zwölf"
 
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock exact hour one"
 msgid "One"
 msgstr "Ein"
 
 #. i18n: {current} is the exact hour.
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock template exact hour"
 msgid "{current} o'Clock"
 msgstr "{current} Uhr"
 
 #. i18n: {current} and {next} are hour words; choose the appropriate hour.
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock template quarter after"
 msgid "Quarter after {current}"
 msgstr "Viertel nach {current}"
 
 #. i18n: {current} and {next} are hour words; choose the appropriate hour.
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock template half"
 msgid "Half past {current}"
 msgstr "halb {next}"
 
 #. i18n: {current} and {next} are hour words; choose the appropriate hour.
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock template quarter before"
 msgid "Quarter 'til {next}"
 msgstr "Viertel vor {next}"
 
 #. i18n: {number} is the minute distance; {current} and {next} are hour words.
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock template after"
 msgid "{number} after {current}"
 msgstr "{number} nach {current}"
 
 #. i18n: {number} is the minute distance; {current} and {next} are hour words.
-#: package/contents/ui/main.qml
+#: package/contents/ui/Strings.qml
 msgctxt "clock template before"
 msgid "{number} 'til {next}"
 msgstr "{number} vor {next}"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@title configuration page"
+msgid "Appearance"
+msgstr "Erscheinungsbild"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@label clock hour format"
+msgid "Time format:"
+msgstr "Zeitformat:"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@option:check clock hour format"
+msgid "Use 24-hour time"
+msgstr "24-Stunden-Format verwenden"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@label widget background"
+msgid "Background:"
+msgstr "Hintergrund:"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@option:check widget background"
+msgid "Show widget background"
+msgstr "Hintergrund des Miniprogramms anzeigen"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@label clock font"
+msgid "Font:"
+msgstr "Schriftart:"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@item default font family"
+msgid "System default"
+msgstr "Systemstandard"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@action reset font settings"
+msgid "Use system default"
+msgstr "Systemstandard verwenden"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@label clock font size"
+msgid "Font size:"
+msgstr "Schriftgröße:"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@item default font size"
+msgid "System default"
+msgstr "Systemstandard"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@label clock text color"
+msgid "Text color:"
+msgstr "Textfarbe:"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@option:check use theme text color"
+msgid "Use system color"
+msgstr "Systemfarbe verwenden"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@label custom clock text color"
+msgid "Custom text color:"
+msgstr "Eigene Textfarbe:"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@label clock text shadow"
+msgid "Shadow:"
+msgstr "Schatten:"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@option:check text shadow"
+msgid "Show text shadow"
+msgstr "Textschatten anzeigen"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@label text shadow color"
+msgid "Shadow color:"
+msgstr "Schattenfarbe:"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@label horizontal shadow displacement in pixels"
+msgid "Shadow horizontal offset (px):"
+msgstr "Horizontaler Schattenversatz (px):"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@label vertical shadow displacement in pixels"
+msgid "Shadow vertical offset (px):"
+msgstr "Vertikaler Schattenversatz (px):"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@label text shadow softness"
+msgid "Shadow softness:"
+msgstr "Schattenweichheit:"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@info:tooltip shadow softness percentage; %1 is the value"
+msgid "%1%"
+msgstr "%1 %"
+
+#: package/contents/ui/Strings.qml
+msgctxt "@title:window font selection dialog"
+msgid "Choose a font"
+msgstr "Schriftart auswählen"
 
 #: package/metadata.json
 msgctxt "widget picker name"

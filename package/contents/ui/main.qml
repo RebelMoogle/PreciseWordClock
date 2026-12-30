@@ -23,56 +23,20 @@ PlasmoidItem {
             ? PlasmaCore.Types.DefaultBackground : PlasmaCore.Types.NoBackground
     }
 
-    // Number words are shared by hours and minute distances.
-    readonly property var numberWords: ({
-        1: () => i18nc("clock number 1", "One"),
-        2: () => i18nc("clock number 2", "Two"),
-        3: () => i18nc("clock number 3", "Three"),
-        4: () => i18nc("clock number 4", "Four"),
-        5: () => i18nc("clock number 5", "Five"),
-        6: () => i18nc("clock number 6", "Six"),
-        7: () => i18nc("clock number 7", "Seven"),
-        8: () => i18nc("clock number 8", "Eight"),
-        9: () => i18nc("clock number 9", "Nine"),
-        10: () => i18nc("clock number 10", "Ten"),
-        11: () => i18nc("clock number 11", "Eleven"),
-        12: () => i18nc("clock number 12", "Twelve"),
-        13: () => i18nc("clock number 13", "Thirteen"),
-        14: () => i18nc("clock number 14", "Fourteen"),
-        15: () => i18nc("clock number 15", "Fifteen"),
-        16: () => i18nc("clock number 16", "Sixteen"),
-        17: () => i18nc("clock number 17", "Seventeen"),
-        18: () => i18nc("clock number 18", "Eighteen"),
-        19: () => i18nc("clock number 19", "Nineteen"),
-        20: () => i18nc("clock number 20", "Twenty"),
-        21: () => i18nc("clock number 21", "Twenty-One"),
-        22: () => i18nc("clock number 22", "Twenty-Two"),
-        23: () => i18nc("clock number 23", "Twenty-Three"),
-        24: () => i18nc("clock number 24", "Twenty-Four"),
-        25: () => i18nc("clock number 25", "Twenty-Five"),
-        26: () => i18nc("clock number 26", "Twenty-Six"),
-        27: () => i18nc("clock number 27", "Twenty-Seven"),
-        28: () => i18nc("clock number 28", "Twenty-Eight"),
-        29: () => i18nc("clock number 29", "Twenty-Nine"),
-    })
+    readonly property Strings strings: Strings {}
 
     function numberText(value) {
-        const translate = root.numberWords[value];
-        if (!translate)
-            throw new RangeError("Invalid clock number");
-        return translate();
+        return root.strings.number(value);
     }
 
     function hourText(hour, use24Hour, exact) {
         if (hour === 0)
-            return exact ? i18nc("clock exact midnight", "Midnight")
-                         : i18nc("clock relative midnight", "Midnight");
+            return exact ? root.strings.exactMidnight() : root.strings.relativeMidnight();
         if (hour === 12)
-            return exact ? i18nc("clock exact noon", "Noon")
-                         : i18nc("clock relative noon", "Noon");
+            return exact ? root.strings.exactNoon() : root.strings.relativeNoon();
         const displayed = use24Hour ? hour : hour % 12;
         if (exact && displayed === 1)
-            return i18nc("clock exact hour one", "One");
+            return root.strings.exactOne();
         return root.numberText(displayed);
     }
 
@@ -84,23 +48,17 @@ PlasmoidItem {
 
         let template;
         if (minute === 0) {
-            // i18n: {current} is the exact hour.
-            template = i18nc("clock template exact hour", "{current} o'Clock");
+            template = root.strings.exactHour();
         } else if (minute === 15) {
-            // i18n: {current} and {next} are hour words; choose the appropriate hour.
-            template = i18nc("clock template quarter after", "Quarter after {current}");
+            template = root.strings.quarterAfter();
         } else if (minute === 30) {
-            // i18n: {current} and {next} are hour words; choose the appropriate hour.
-            template = i18nc("clock template half", "Half past {current}");
+            template = root.strings.half();
         } else if (minute === 45) {
-            // i18n: {current} and {next} are hour words; choose the appropriate hour.
-            template = i18nc("clock template quarter before", "Quarter 'til {next}");
+            template = root.strings.quarterBefore();
         } else if (minute < 30) {
-            // i18n: {number} is the minute distance; {current} and {next} are hour words.
-            template = i18nc("clock template after", "{number} after {current}");
+            template = root.strings.after();
         } else {
-            // i18n: {number} is the minute distance; {current} and {next} are hour words.
-            template = i18nc("clock template before", "{number} 'til {next}");
+            template = root.strings.before();
         }
         return template.replace(/\{(number|current|next)\}/g, function(token, which) {
             if (which === "number")

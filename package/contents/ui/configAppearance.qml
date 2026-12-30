@@ -7,6 +7,7 @@ import org.kde.kquickcontrols as KQuickControls
 
 Kirigami.FormLayout {
     id: page
+    readonly property Strings strings: Strings {}
 
     property int cfg_fontWeight
     property int cfg_fontItalic
@@ -24,21 +25,21 @@ Kirigami.FormLayout {
 
     QQC2.CheckBox {
         id: use24Hour
-        Kirigami.FormData.label: i18nc("@label clock hour format", "Time format:")
-        text: i18nc("@option:check clock hour format", "Use 24-hour time")
+        Kirigami.FormData.label: page.strings.timeFormatLabel()
+        text: page.strings.use24Hour()
     }
 
     QQC2.CheckBox {
         id: showBackground
-        Kirigami.FormData.label: i18nc("@label widget background", "Background:")
-        text: i18nc("@option:check widget background", "Show widget background")
+        Kirigami.FormData.label: page.strings.backgroundLabel()
+        text: page.strings.showBackground()
     }
 
     RowLayout {
-        Kirigami.FormData.label: i18nc("@label clock font", "Font:")
+        Kirigami.FormData.label: page.strings.fontLabel()
 
         QQC2.Button {
-            text: page.cfg_fontFamily || i18nc("@item default font family", "System default")
+            text: page.cfg_fontFamily || page.strings.defaultFontFamily()
             font.family: page.cfg_fontFamily || Kirigami.Theme.defaultFont.family
             font.weight: page.cfg_fontWeight > 0
                 ? page.cfg_fontWeight : Kirigami.Theme.defaultFont.weight
@@ -61,7 +62,7 @@ Kirigami.FormLayout {
 
         QQC2.ToolButton {
             icon.name: "edit-clear"
-            text: i18nc("@action reset font settings", "Use system default")
+            text: page.strings.resetFont()
             display: QQC2.AbstractButton.IconOnly
             enabled: page.cfg_fontFamily !== "" || fontSize.value !== 0
                 || page.cfg_fontWeight !== 0 || page.cfg_fontItalic !== -1
@@ -79,47 +80,47 @@ Kirigami.FormLayout {
 
     QQC2.SpinBox {
         id: fontSize
-        Kirigami.FormData.label: i18nc("@label clock font size", "Font size:")
+        Kirigami.FormData.label: page.strings.fontSizeLabel()
         from: 0
         to: 200
         editable: true
         textFromValue: function(value, locale) {
-            return value === 0 ? i18nc("@item default font size", "System default") : value.toLocaleString(locale)
+            return value === 0 ? page.strings.defaultFontSize() : value.toLocaleString(locale)
         }
         valueFromText: function(text, locale) {
-            return text === i18nc("@item default font size", "System default") ? 0 : Number.fromLocaleString(locale, text)
+            return text === page.strings.defaultFontSize() ? 0 : Number.fromLocaleString(locale, text)
         }
     }
 
     QQC2.CheckBox {
         id: useSystemTextColor
-        Kirigami.FormData.label: i18nc("@label clock text color", "Text color:")
-        text: i18nc("@option:check use theme text color", "Use system color")
+        Kirigami.FormData.label: page.strings.textColorLabel()
+        text: page.strings.useSystemColor()
     }
 
     KQuickControls.ColorButton {
         id: textColor
-        Kirigami.FormData.label: i18nc("@label custom clock text color", "Custom text color:")
+        Kirigami.FormData.label: page.strings.customTextColorLabel()
         enabled: !useSystemTextColor.checked
         showAlphaChannel: true
     }
 
     QQC2.CheckBox {
         id: shadowEnabled
-        Kirigami.FormData.label: i18nc("@label clock text shadow", "Shadow:")
-        text: i18nc("@option:check text shadow", "Show text shadow")
+        Kirigami.FormData.label: page.strings.shadowLabel()
+        text: page.strings.showShadow()
     }
 
     KQuickControls.ColorButton {
         id: shadowColor
-        Kirigami.FormData.label: i18nc("@label text shadow color", "Shadow color:")
+        Kirigami.FormData.label: page.strings.shadowColorLabel()
         enabled: shadowEnabled.checked
         showAlphaChannel: true
     }
 
     QQC2.SpinBox {
         id: shadowOffsetX
-        Kirigami.FormData.label: i18nc("@label horizontal shadow displacement in pixels", "Shadow horizontal offset (px):")
+        Kirigami.FormData.label: page.strings.shadowOffsetXLabel()
         from: -32
         to: 32
         editable: true
@@ -128,7 +129,7 @@ Kirigami.FormLayout {
 
     QQC2.SpinBox {
         id: shadowOffsetY
-        Kirigami.FormData.label: i18nc("@label vertical shadow displacement in pixels", "Shadow vertical offset (px):")
+        Kirigami.FormData.label: page.strings.shadowOffsetYLabel()
         from: -32
         to: 32
         editable: true
@@ -137,19 +138,19 @@ Kirigami.FormLayout {
 
     QQC2.Slider {
         id: shadowBlur
-        Kirigami.FormData.label: i18nc("@label text shadow softness", "Shadow softness:")
+        Kirigami.FormData.label: page.strings.shadowSoftnessLabel()
         from: 0
         to: 100
         stepSize: 1
         snapMode: QQC2.Slider.SnapAlways
         enabled: shadowEnabled.checked
-        QQC2.ToolTip.text: i18nc("@info:tooltip shadow softness percentage; %1 is the value", "%1%", Math.round(value))
+        QQC2.ToolTip.text: page.strings.shadowPercentage(Math.round(value))
         QQC2.ToolTip.visible: hovered || pressed
     }
 
     FontDialog {
         id: fontDialog
-        title: i18nc("@title:window font selection dialog", "Choose a font")
+        title: page.strings.chooseFont()
         onAccepted: {
             page.cfg_fontWeight = selectedFont.weight
             page.cfg_fontItalic = selectedFont.italic ? 1 : 0

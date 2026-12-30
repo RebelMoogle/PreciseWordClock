@@ -85,9 +85,27 @@ class TranslationTests(unittest.TestCase):
     def test_ui_placeholder_is_required(self):
         self.validate_modified('msgstr "%1 %"', 'msgstr "Prozent"', "incorrect placeholders")
 
+    def test_translation_calls_outside_provider_are_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "component.qml"
+            for call in ('i18nc("context", "Text")', 'i18ncp("context", "One", "Many", n)'):
+                with self.subTest(call=call):
+                    source.write_text(call, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "put contextual Ki18n calls in Strings.qml"):
+                        translations.check_source(source)
+
+    def test_unsupported_translation_calls_are_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "component.qml"
+            for call in ('i18ndc("domain", "context", "Text")', 'qsTrId("message")'):
+                with self.subTest(call=call):
+                    source.write_text(call, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "use contextual Ki18n calls"):
+                        translations.check_source(source)
+
     def test_qml_test_translations_match_the_catalog(self):
         qml = (ROOT / "tests" / "tst_localization.qml").read_text(encoding="utf-8")
-        mocked = dict(re.findall(r'"(clock [^"]+)": "([^"]+)"', qml))
+        mocked = dict(re.findall(r'"((?:clock |@)[^"]+)": "([^"]+)"', qml))
         catalog = {
             context: value for (context, _), (value, fuzzy)
             in translations.read_po(ROOT / "translations" / "de.po").items()
@@ -106,6 +124,7 @@ class TranslationTests(unittest.TestCase):
                 self.assertIsNone(archive.testzip())
                 names = archive.namelist()
                 self.assertIn("contents/ui/main.qml", names)
+                self.assertIn("contents/ui/Strings.qml", names)
                 self.assertFalse(any(name.startswith("package/") for name in names))
                 plugin = json.loads(archive.read("metadata.json"))["KPlugin"]
                 self.assertEqual(plugin["Name[de]"], "Präzise Wortuhr")

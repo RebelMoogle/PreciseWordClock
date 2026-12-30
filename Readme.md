@@ -122,6 +122,8 @@ The source language is English. Translations are UTF-8 gettext PO files in `tran
 
    Check settings, widget-picker name and description, time wording around noon and midnight, both hour formats, and font rendering. Submit the PO file in a pull request.
 
+Widget and settings source messages and their contextual translation calls live in `package/contents/ui/Strings.qml`; use its named helpers from other QML files. The widget-picker name and description remain in `package/metadata.json`, which Plasma also needs for direct source-package installation.
+
 After changing source messages, run `python3 tools/translations.py update` to regenerate the POT and merge existing catalogs, then review changed and untranslated entries. The build compiles each PO into the package and generates localized metadata from the same catalog; generated MO files are not committed. Shared number words and templates suit English and German but may not express other languages' inflections or conventions. If needed, discuss formatter changes rather than forcing an incorrect translation. German wording should be reviewed by a native speaker.
 
 ### Source layout
@@ -129,7 +131,8 @@ After changing source messages, run `python3 tools/translations.py update` to re
 | Path | Purpose |
 | --- | --- |
 | `package/metadata.json` | Widget identity, version, description, and Plasma compatibility |
-| `package/contents/ui/main.qml` | Shared contextual number words, time phrases, timer, and displayed label |
+| `package/contents/ui/main.qml` | Time wording logic, timer, and displayed label |
+| `package/contents/ui/Strings.qml` | Contextual clock and settings strings |
 | `package/contents/ui/configAppearance.qml` | Appearance settings UI |
 | `package/contents/config/config.qml` | Registers the Appearance configuration page |
 | `package/contents/config/main.xml` | Configuration keys, types, and defaults |
@@ -159,7 +162,8 @@ Combine these tests with static checks and a manual Plasma smoke test.
 Lint the QML with Qt 6 tooling:
 
 ```sh
-qmllint package/contents/ui/main.qml \
+qmllint package/contents/ui/Strings.qml \
+  package/contents/ui/main.qml \
   package/contents/ui/configAppearance.qml \
   package/contents/config/config.qml
 ```

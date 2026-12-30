@@ -42,6 +42,7 @@ def locate_project(start):
 ROOT, PACKAGE, METADATA_PATH = locate_project(Path(__file__).resolve().parent)
 TRANSLATIONS = ROOT / "translations"
 TEMPLATE = TRANSLATIONS / "template.pot"
+STRING_PROVIDER = PACKAGE / "contents" / "ui" / "Strings.qml"
 
 
 def run(*args, **kwargs):
@@ -165,13 +166,21 @@ def catalogs():
         yield path
 
 
+def check_source(source):
+    text = source.read_text(encoding="utf-8")
+    if re.search(
+        r"\b(?:i18n|i18np|i18nd|i18ndp|i18ndc|i18ndcp|qsTr|qsTrId|qsTranslate)\s*\(",
+        text,
+    ):
+        raise ValueError(f"{source}: use contextual Ki18n calls")
+    if source != STRING_PROVIDER and re.search(r"\bi18n(?:c|cp)\s*\(", text):
+        raise ValueError(f"{source}: put contextual Ki18n calls in Strings.qml")
+
+
 def check():
     for source in (PACKAGE / "contents").rglob("*"):
-        if source.suffix in (".qml", ".js") and re.search(
-            r"\b(?:i18n|i18np|i18nd|i18ndp|qsTr|qsTranslate)\s*\(",
-            source.read_text(encoding="utf-8"),
-        ):
-            raise ValueError(f"{source.relative_to(ROOT)}: use contextual Ki18n calls")
+        if source.suffix in (".qml", ".js"):
+            check_source(source)
     with tempfile.TemporaryDirectory(prefix="gettext-check-") as directory:
         fresh = Path(directory) / "template.pot"
         extract(fresh)
