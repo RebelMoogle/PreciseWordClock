@@ -1,0 +1,96 @@
+import QtQuick
+import QtTest
+
+TestCase {
+    id: testCase
+    name: "LocalizedClock"
+
+    function i18nc(context, text) {
+        const german = {
+            "clock template exact hour": "{current} Uhr",
+            "clock template quarter after": "Viertel nach {current}",
+            "clock template half": "halb {next}",
+            "clock template quarter before": "Viertel vor {next}",
+            "clock template after": "{number} nach {current}",
+            "clock template before": "{number} vor {next}",
+            "clock exact hour one": "Ein",
+            "clock number 1": "Eins",
+            "clock number 4": "Vier",
+            "clock number 7": "Sieben",
+            "clock number 9": "Neun",
+            "clock number 13": "Dreizehn",
+            "clock number 16": "Sechzehn",
+            "clock number 29": "Neunundzwanzig",
+            "clock relative midnight": "Zwölf",
+            "clock relative noon": "Zwölf",
+            "clock exact midnight": "Mitternacht",
+            "clock exact noon": "Mittag"
+        }
+        return german[context] || text
+    }
+
+    Component {
+        id: settingsComponent
+        QtObject {
+            property bool use24Hour: false
+            property bool showBackground: false
+            property bool shadowEnabled: false
+            property int shadowBlur: 30
+            property int shadowOffsetX: 2
+            property int shadowOffsetY: 2
+            property color shadowColor: "black"
+            property bool useSystemTextColor: true
+            property color textColor: "white"
+            property string fontFamily: ""
+            property int fontSize: 0
+            property int fontWeight: Font.Normal
+            property int fontItalic: -1
+        }
+    }
+
+    function test_germanWording_data() {
+        return [
+            { tag: "exact one", hour: 1, minute: 0, mode: false, expected: "Ein Uhr" },
+            { tag: "exact one in afternoon", hour: 13, minute: 0, mode: false, expected: "Ein Uhr" },
+            { tag: "exact thirteen", hour: 13, minute: 0, mode: true, expected: "Dreizehn Uhr" },
+            { tag: "half nine", hour: 8, minute: 30, mode: false, expected: "halb Neun" },
+            { tag: "half twelve", hour: 11, minute: 30, mode: false, expected: "halb Zwölf" },
+            { tag: "exact noon", hour: 12, minute: 0, mode: true, expected: "Mittag" },
+            { tag: "exact midnight", hour: 0, minute: 0, mode: false, expected: "Mitternacht" },
+            { tag: "after midnight", hour: 0, minute: 15, mode: false, expected: "Viertel nach Zwölf" },
+            { tag: "before midnight", hour: 23, minute: 59, mode: true, expected: "Eins vor Zwölf" },
+            { tag: "quarter before four", hour: 15, minute: 45, mode: false, expected: "Viertel vor Vier" },
+            { tag: "quarter before sixteen", hour: 15, minute: 45, mode: true, expected: "Viertel vor Sechzehn" },
+            { tag: "before one", hour: 12, minute: 30, mode: false, expected: "halb Eins" },
+            { tag: "seven after four", hour: 4, minute: 7, mode: false, expected: "Sieben nach Vier" },
+            { tag: "thirteen before four", hour: 15, minute: 47, mode: false, expected: "Dreizehn vor Vier" },
+            { tag: "twenty-nine before nine", hour: 8, minute: 31, mode: false, expected: "Neunundzwanzig vor Neun" }
+        ]
+    }
+
+    function test_germanWording(data) {
+        const settings = createTemporaryObject(settingsComponent, testCase)
+        const component = Qt.createComponent("../package/contents/ui/main.qml")
+        compare(component.status, Component.Ready, component.errorString())
+        const clock = createTemporaryObject(component, testCase, { config: settings, formFactor: 0 })
+        verify(clock !== null, component.errorString())
+        compare(clock.timeInWords(new Date(2026, 0, 1, data.hour, data.minute), data.mode), data.expected)
+    }
+
+    function test_liveFormatAndSmallCaps() {
+        const settings = createTemporaryObject(settingsComponent, testCase)
+        const component = Qt.createComponent("../package/contents/ui/main.qml")
+        compare(component.status, Component.Ready, component.errorString())
+        const clock = createTemporaryObject(component, testCase, { config: settings, formFactor: 0 })
+        verify(clock !== null, component.errorString())
+        clock.currentTime = new Date(2026, 0, 1, 15, 45)
+        const representation = clock.fullRepresentation.createObject(testCase)
+        verify(representation !== null)
+        const label = representation.children[0]
+        tryCompare(label, "text", "Viertel vor Vier")
+        compare(label.font.capitalization, Font.SmallCaps)
+        settings.use24Hour = true
+        tryCompare(label, "text", "Viertel vor Sechzehn")
+        representation.destroy()
+    }
+}

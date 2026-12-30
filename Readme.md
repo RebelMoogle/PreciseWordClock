@@ -1,6 +1,6 @@
 # Word Clock — KDE Plasma 6 widget
 
-Word Clock displays the current local time in English words, exact to the minute. I created it because my son complained that the [fuzzy clock](https://techbase.kde.org/Projects/Plasma/Plasmoids#Fuzzy_Clock) was “inaccurate”: when it showed “Quarter to Nine”, he would say “but it's 8:47!”. 
+Word Clock displays the current local time in words, exact to the minute. I created it because my son complained that the [fuzzy clock](https://techbase.kde.org/Projects/Plasma/Plasmoids#Fuzzy_Clock) was “inaccurate”: when it showed “Quarter to Nine”, he would say “but it's 8:47!”.
 
 Examples of the current output:
 
@@ -22,13 +22,16 @@ Examples of the current output:
 | 15:45 | `Quarter 'til Four` | `Quarter 'til Sixteen` |
 | 23:59 | `One 'til Midnight` | `One 'til Midnight` |
 
-The widget reads the system's local time every second. It defaults to 12-hour wording without an AM/PM indicator; 24-hour wording is available in settings. Noon and midnight are named in both modes, including in phrases referring to those hours. Clock text is not translated. Text is rendered in Qt small caps: word initials are full-size capitals, while other letters and connecting words (`before`, `after`, `of`, `to`, `past`, `'til`, and the `o'` prefix) use smaller capitals. Hyphenated number components each receive an initial capital.
+The widget reads the system's local time every second. It defaults to 12-hour wording without an AM/PM indicator; 24-hour wording is available in settings. In English, noon and midnight are named in both modes, including in phrases referring to those hours. English and German are available; the widget follows Plasma's language preferences and falls back to English where no translation is available. The examples above show English.
+
+Text uses Qt small caps. Translators control which letters are full-size; the appearance depends on the selected font and writing system.
 
 ## Requirements
 
 - KDE Plasma 6 (minimum API version 6.0) and its Qt 6 runtime.
 - QML modules for Qt Quick Effects (for the drop shadow), Qt Quick, Qt Quick Controls, Qt Quick Dialogs, Qt Quick Layouts, Kirigami, Plasma Components, Plasma Plasmoid, and KDE KQuickControls.
 - `kpackagetool6` to install or update the widget.
+- To build translations: Python 3 and GNU gettext tools (`xgettext`, `msgmerge`, and `msgfmt`).
 - For development: `plasmoidviewer` (typically supplied by Plasma SDK) and Qt 6 `qmllint`.
 
 Distribution package names vary. Use the Plasma 6 / Qt 6 versions of these tools and modules. A graphical Plasma session is needed for normal use and visual testing.
@@ -37,35 +40,27 @@ Run the commands below from the repository root.
 
 ## Build and install
 
-There is no compilation step, build system, or dependency download step. The `package/` directory is already the runnable Plasma package.
+Build a distributable archive with the translations and localized widget metadata:
+
+```sh
+python3 tools/translations.py build
+```
 
 Install it for the current user:
 
 ```sh
-kpackagetool6 --type Plasma/Applet --install ./package
+kpackagetool6 --type Plasma/Applet --install ./build/com.github.rebelmoogle.precisewordclock.plasmoid
 ```
 
 If it is already installed, update it instead:
 
 ```sh
-kpackagetool6 --type Plasma/Applet --upgrade ./package
+kpackagetool6 --type Plasma/Applet --upgrade ./build/com.github.rebelmoogle.precisewordclock.plasmoid
 ```
 
 These commands copy the package into the user's Plasma data directory, normally `~/.local/share/plasma/plasmoids/com.github.rebelmoogle.precisewordclock/`. Editing this checkout does not automatically update that installed copy.
 
-To create a distributable `.plasmoid` archive, install the `zip` command and run:
-
-```sh
-(cd package && zip -r ../wordclock.plasmoid metadata.json contents)
-```
-
-The metadata and `contents/` must be at the archive root. Install the archive with:
-
-```sh
-kpackagetool6 --type Plasma/Applet --install ./wordclock.plasmoid
-```
-
-Use `--upgrade` instead of `--install` when replacing an existing installation.
+The build checks the catalogs and writes the package with `metadata.json` and `contents/` at the archive root. By default, the archive is written to `build/<KPlugin.Id>.plasmoid`; use `--output PATH` to choose another location. The source package directory can still be installed directly, but it does not contain compiled translations or localized metadata.
 
 ## Run and configure
 
@@ -90,7 +85,7 @@ kpackagetool6 --type Plasma/Applet --remove com.github.rebelmoogle.precisewordcl
 
 ## Development
 
-Preview the checkout without installing it:
+Preview the English source checkout without installing it:
 
 ```sh
 plasmoidviewer --applet "$PWD/package"
@@ -104,16 +99,42 @@ plasmoidviewer --applet "$PWD/package" --formfactor horizontal --location bottom
 
 For desktop testing, upgrade the installed package after editing, then remove and re-add the widget if the existing instance retains old code.
 
+### Translating
+
+The source language is English. Translations are UTF-8 gettext PO files in `translations/`, with `template.pot` as the template. To add a language:
+
+1. Install GNU gettext and ensure the desired locale is available on your system. Generate a catalog, replacing `fr` with your locale code (use an underscore for a region, such as `fr_CA`):
+
+   ```sh
+   python3 tools/translations.py update
+   msginit --input=translations/template.pot --locale=fr --output-file=translations/fr.po
+   ```
+
+2. Edit the PO file with a PO editor or a text editor. Translate the widget name and description, configuration strings, and clock messages. Each entry has a context; comments and the English text describe clock templates. Retain Qt placeholders such as `%1`.
+3. Translate the shared `clock number` words, used for both hours and minute distances. For clock templates, `{current}` and `{next}` refer to hour words; German, for example, translates `Half past {current}` as `halb {next}`. The exact-hour template must use `{current}` only. The before/after templates must also include `{number}`, the minute distance. Translate the separate exact-one, noon, and midnight forms too. Give words and templates the desired casing for small caps. The same templates are used for 12- and 24-hour mode; test both.
+4. Run `python3 tools/translations.py check` and `python3 tools/translations.py build`. All clock entries must be translated and non-fuzzy if any are translated; an entirely untranslated clock can fall back to another preferred language or English. UI strings may be left untranslated. The check rejects missing clock entries, invalid hour tokens, and changed UI placeholders.
+5. Install or upgrade the built archive, then preview it in a fresh process. For example, with the German locale installed:
+
+   ```sh
+   LANGUAGE=de LANG=de_DE.UTF-8 LC_ALL=de_DE.UTF-8 \
+     plasmoidviewer --applet "${XDG_DATA_HOME:-$HOME/.local/share}/plasma/plasmoids/com.github.rebelmoogle.precisewordclock"
+   ```
+
+   Check settings, widget-picker name and description, time wording around noon and midnight, both hour formats, and font rendering. Submit the PO file in a pull request.
+
+After changing source messages, run `python3 tools/translations.py update` to regenerate the POT and merge existing catalogs, then review changed and untranslated entries. The build compiles each PO into the package and generates localized metadata from the same catalog; generated MO files are not committed. Shared number words and templates suit English and German but may not express other languages' inflections or conventions. If needed, discuss formatter changes rather than forcing an incorrect translation. German wording should be reviewed by a native speaker.
+
 ### Source layout
 
 | Path | Purpose |
 | --- | --- |
 | `package/metadata.json` | Widget identity, version, description, and Plasma compatibility |
-| `package/contents/ui/main.qml` | Number-to-word conversion, time phrasing, timer, and displayed label |
-| `package/contents/ui/Appearance.js` | Word-initial casing for small-cap presentation |
+| `package/contents/ui/main.qml` | Shared contextual number words, time phrases, timer, and displayed label |
 | `package/contents/ui/configAppearance.qml` | Appearance settings UI |
 | `package/contents/config/config.qml` | Registers the Appearance configuration page |
 | `package/contents/config/main.xml` | Configuration keys, types, and defaults |
+| `translations/` | Gettext template and translator-maintained PO catalogs |
+| `tools/translations.py` | Extract, validate, and build translations and the plasmoid |
 
 Keep the `cfg_` properties in the appearance page aligned with the keys in `main.xml`. The main widget accesses those settings through `Plasmoid.configuration`. Keep the package ID stable when updating an existing installation.
 
@@ -127,7 +148,13 @@ QT_QPA_PLATFORM=offscreen /usr/lib/qt6/bin/qmltestrunner -input tests
 
 The executable's location varies by distribution; use the Qt 6 path installed on your system. An unqualified `qmltestrunner` may select Qt 5 and report `Library import requires a version`.
 
-These cover time wording and format switching, word initials, small-cap font updates, configuration controls, background hints, and panel layout hints. Combine these tests with static checks and a manual Plasma smoke test.
+These cover time wording and format switching, localized phrase selection, small-cap font updates, configuration controls, background hints, and panel layout hints. Check catalog validation and package contents separately:
+
+```sh
+python3 -m unittest discover -s tests -p test_translations.py -v
+```
+
+Combine these tests with static checks and a manual Plasma smoke test.
 
 Lint the QML with Qt 6 tooling:
 
@@ -151,8 +178,8 @@ Packaging can also be checked without touching your installed widget by using a 
 
 ```sh
 test_root=$(mktemp -d)
-XDG_DATA_HOME="$test_root" kpackagetool6 --type Plasma/Applet --install ./package
-XDG_DATA_HOME="$test_root" kpackagetool6 --type Plasma/Applet --upgrade ./package
+XDG_DATA_HOME="$test_root" kpackagetool6 --type Plasma/Applet --install ./build/com.github.rebelmoogle.precisewordclock.plasmoid
+XDG_DATA_HOME="$test_root" kpackagetool6 --type Plasma/Applet --upgrade ./build/com.github.rebelmoogle.precisewordclock.plasmoid
 XDG_DATA_HOME="$test_root" kpackagetool6 --type Plasma/Applet \
   --remove com.github.rebelmoogle.precisewordclock
 rmdir "$test_root/plasma/plasmoids" "$test_root/plasma"

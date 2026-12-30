@@ -10,7 +10,7 @@ TestCase {
     height: 800
 
     // Plasma normally supplies this context function.
-    function i18n(text) { return text; }
+    function i18nc(context, text) { return text; }
 
     Component {
         id: hostComponent

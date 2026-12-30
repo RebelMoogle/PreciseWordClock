@@ -8,6 +8,7 @@
         ],
         "Category": "Date and Time",
         "Description": "Displays the current time in words",
+        "BugReportUrl": "https://github.com/RebelMoogle/PreciseWordClock/issues",
         "Icon": "clock",
         "Id": "com.github.rebelmoogle.precisewordclock",
         "Name": "Precise Word Clock",

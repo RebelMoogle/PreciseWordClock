@@ -1,0 +1,144 @@
+import gettext
+import importlib.util
+import io
+import json
+import re
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("translations", ROOT / "tools" / "translations.py")
+translations = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(translations)
+
+
+class TranslationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.template = translations.read_po(translations.TEMPLATE)
+        cls.po = (ROOT / "translations" / "de.po").read_text(encoding="utf-8")
+
+    def validate_modified(self, old, new, message):
+        self.assertIn(old, self.po)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "de.po"
+            path.write_text(self.po.replace(old, new, 1), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, message):
+                translations.validate_catalog(path, self.template)
+
+    def test_project_paths_are_discovered_from_package_metadata(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            package = root / "widget-source"
+            (package / "contents").mkdir(parents=True)
+            (package / "metadata.json").write_text("{}", encoding="utf-8")
+            tools = root / "tools"
+            tools.mkdir()
+
+            self.assertEqual(
+                translations.locate_project(tools),
+                (root, package, package / "metadata.json"),
+            )
+
+    def test_incomplete_clock_is_rejected(self):
+        self.validate_modified(
+            'msgstr "halb {next}"', 'msgstr ""', "incomplete clock translation"
+        )
+
+    def test_fuzzy_clock_message_is_rejected(self):
+        self.validate_modified(
+            'msgctxt "clock template half"',
+            '#, fuzzy\nmsgctxt "clock template half"',
+            "incomplete clock translation",
+        )
+
+    def test_invalid_clock_token_is_rejected(self):
+        self.validate_modified(
+            'msgstr "halb {next}"', 'msgstr "halb {tomorrow}"', "invalid token"
+        )
+
+    def test_missing_clock_token_is_rejected(self):
+        self.validate_modified(
+            'msgstr "halb {next}"', 'msgstr "halb"', "missing hour token"
+        )
+
+    def test_exact_hour_cannot_use_next_hour(self):
+        self.validate_modified(
+            'msgstr "{current} Uhr"', 'msgstr "{next} Uhr"', "exact hour"
+        )
+
+    def test_minute_number_is_required(self):
+        self.validate_modified(
+            'msgstr "{number} nach {current}"', 'msgstr "nach {current}"', "invalid number token"
+        )
+
+    def test_quarter_cannot_use_minute_number(self):
+        self.validate_modified(
+            'msgstr "Viertel nach {current}"',
+            'msgstr "{number} nach {current}"',
+            "invalid number token",
+        )
+
+    def test_ui_placeholder_is_required(self):
+        self.validate_modified('msgstr "%1 %"', 'msgstr "Prozent"', "incorrect placeholders")
+
+    def test_qml_test_translations_match_the_catalog(self):
+        qml = (ROOT / "tests" / "tst_localization.qml").read_text(encoding="utf-8")
+        mocked = dict(re.findall(r'"(clock [^"]+)": "([^"]+)"', qml))
+        catalog = {
+            context: value for (context, _), (value, fuzzy)
+            in translations.read_po(ROOT / "translations" / "de.po").items()
+            if not fuzzy
+        }
+        self.assertTrue(mocked)
+        for context, value in mocked.items():
+            self.assertEqual(value, catalog[context], context)
+
+    def test_catalog_and_package(self):
+        translations.check()
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "wordclock.plasmoid"
+            translations.build(output)
+            with zipfile.ZipFile(output) as archive:
+                self.assertIsNone(archive.testzip())
+                names = archive.namelist()
+                self.assertIn("contents/ui/main.qml", names)
+                self.assertFalse(any(name.startswith("package/") for name in names))
+                plugin = json.loads(archive.read("metadata.json"))["KPlugin"]
+                self.assertEqual(plugin["Name[de]"], "Präzise Wortuhr")
+                self.assertEqual(plugin["Description[de]"], "Zeigt die aktuelle Uhrzeit in Worten an")
+                domain = "plasma_applet_" + plugin["Id"]
+                mo = archive.read(f"contents/locale/de/LC_MESSAGES/{domain}.mo")
+                catalog = gettext.GNUTranslations(io.BytesIO(mo))
+                self.assertEqual(
+                    catalog.pgettext("clock template half", "Half past {current}"),
+                    "halb {next}",
+                )
+                self.assertEqual(catalog.pgettext("clock relative noon", "Noon"), "Zwölf")
+                self.assertEqual(catalog.pgettext("clock exact hour one", "One"), "Ein")
+                self.assertEqual(catalog.pgettext("clock number 1", "One"), "Eins")
+                self.assertEqual(
+                    catalog.pgettext("clock template before", "{number} 'til {next}")
+                    .replace("{number}", catalog.pgettext("clock number 1", "One"))
+                    .replace("{next}", catalog.pgettext("clock relative noon", "Noon")),
+                    "Eins vor Zwölf",
+                )
+                self.assertEqual(
+                    catalog.pgettext("@option:check clock hour format", "Use 24-hour time"),
+                    "24-Stunden-Format verwenden",
+                )
+                localedir = Path(directory) / "locale"
+                installed = localedir / "de" / "LC_MESSAGES" / (domain + ".mo")
+                installed.parent.mkdir(parents=True)
+                installed.write_bytes(mo)
+                regional = gettext.translation(domain, str(localedir), languages=["de_DE"])
+                self.assertEqual(regional.pgettext("clock exact hour one", "One"), "Ein")
+                fallback = gettext.translation(domain, str(localedir), languages=["fr"], fallback=True)
+                self.assertEqual(fallback.pgettext("clock exact hour one", "One"), "One")
+
+
+if __name__ == "__main__":
+    unittest.main()

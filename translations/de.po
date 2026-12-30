@@ -1,0 +1,754 @@
+# German translations for Precise Word Clock package
+# German translation for Precise Word Clock.
+# This file is distributed under the same license as the Precise Word Clock package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Precise Word Clock\n"
+"Report-Msgid-Bugs-To: https://github.com/RebelMoogle/PreciseWordClock/issues\n"
+"PO-Revision-Date: 2026-12-29 03:00-0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: package/contents/config/config.qml
+msgctxt "@title configuration page"
+msgid "Appearance"
+msgstr "Erscheinungsbild"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@label clock hour format"
+msgid "Time format:"
+msgstr "Zeitformat:"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@option:check clock hour format"
+msgid "Use 24-hour time"
+msgstr "24-Stunden-Format verwenden"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@label widget background"
+msgid "Background:"
+msgstr "Hintergrund:"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@option:check widget background"
+msgid "Show widget background"
+msgstr "Hintergrund des Miniprogramms anzeigen"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@label clock font"
+msgid "Font:"
+msgstr "Schriftart:"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@item default font family"
+msgid "System default"
+msgstr "Systemstandard"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@action reset font settings"
+msgid "Use system default"
+msgstr "Systemstandard verwenden"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@label clock font size"
+msgid "Font size:"
+msgstr "Schriftgröße:"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@item default font size"
+msgid "System default"
+msgstr "Systemstandard"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@label clock text color"
+msgid "Text color:"
+msgstr "Textfarbe:"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@option:check use theme text color"
+msgid "Use system color"
+msgstr "Systemfarbe verwenden"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@label custom clock text color"
+msgid "Custom text color:"
+msgstr "Eigene Textfarbe:"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@label clock text shadow"
+msgid "Shadow:"
+msgstr "Schatten:"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@option:check text shadow"
+msgid "Show text shadow"
+msgstr "Textschatten anzeigen"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@label text shadow color"
+msgid "Shadow color:"
+msgstr "Schattenfarbe:"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@label horizontal shadow displacement in pixels"
+msgid "Shadow horizontal offset (px):"
+msgstr "Horizontaler Schattenversatz (px):"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@label vertical shadow displacement in pixels"
+msgid "Shadow vertical offset (px):"
+msgstr "Vertikaler Schattenversatz (px):"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@label text shadow softness"
+msgid "Shadow softness:"
+msgstr "Schattenweichheit:"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@info:tooltip shadow softness percentage; %1 is the value"
+msgid "%1%"
+msgstr "%1 %"
+
+#: package/contents/ui/configAppearance.qml
+msgctxt "@title:window font selection dialog"
+msgid "Choose a font"
+msgstr "Schriftart auswählen"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 1"
+msgid "One"
+msgstr "Eins"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 2"
+msgid "Two"
+msgstr "Zwei"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 3"
+msgid "Three"
+msgstr "Drei"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 4"
+msgid "Four"
+msgstr "Vier"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 5"
+msgid "Five"
+msgstr "Fünf"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 6"
+msgid "Six"
+msgstr "Sechs"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 7"
+msgid "Seven"
+msgstr "Sieben"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 8"
+msgid "Eight"
+msgstr "Acht"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 9"
+msgid "Nine"
+msgstr "Neun"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 10"
+msgid "Ten"
+msgstr "Zehn"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 11"
+msgid "Eleven"
+msgstr "Elf"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 12"
+msgid "Twelve"
+msgstr "Zwölf"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 13"
+msgid "Thirteen"
+msgstr "Dreizehn"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 14"
+msgid "Fourteen"
+msgstr "Vierzehn"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 15"
+msgid "Fifteen"
+msgstr "Fünfzehn"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 16"
+msgid "Sixteen"
+msgstr "Sechzehn"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 17"
+msgid "Seventeen"
+msgstr "Siebzehn"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 18"
+msgid "Eighteen"
+msgstr "Achtzehn"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 19"
+msgid "Nineteen"
+msgstr "Neunzehn"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 20"
+msgid "Twenty"
+msgstr "Zwanzig"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 21"
+msgid "Twenty-One"
+msgstr "Einundzwanzig"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 22"
+msgid "Twenty-Two"
+msgstr "Zweiundzwanzig"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 23"
+msgid "Twenty-Three"
+msgstr "Dreiundzwanzig"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 24"
+msgid "Twenty-Four"
+msgstr "Vierundzwanzig"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 25"
+msgid "Twenty-Five"
+msgstr "Fünfundzwanzig"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 26"
+msgid "Twenty-Six"
+msgstr "Sechsundzwanzig"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 27"
+msgid "Twenty-Seven"
+msgstr "Siebenundzwanzig"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 28"
+msgid "Twenty-Eight"
+msgstr "Achtundzwanzig"
+
+#: package/contents/ui/main.qml
+msgctxt "clock number 29"
+msgid "Twenty-Nine"
+msgstr "Neunundzwanzig"
+
+#: package/contents/ui/main.qml
+msgctxt "clock exact midnight"
+msgid "Midnight"
+msgstr "Mitternacht"
+
+#: package/contents/ui/main.qml
+msgctxt "clock relative midnight"
+msgid "Midnight"
+msgstr "Zwölf"
+
+#: package/contents/ui/main.qml
+msgctxt "clock exact noon"
+msgid "Noon"
+msgstr "Mittag"
+
+#: package/contents/ui/main.qml
+msgctxt "clock relative noon"
+msgid "Noon"
+msgstr "Zwölf"
+
+#: package/contents/ui/main.qml
+msgctxt "clock exact hour one"
+msgid "One"
+msgstr "Ein"
+
+#. i18n: {current} is the exact hour.
+#: package/contents/ui/main.qml
+msgctxt "clock template exact hour"
+msgid "{current} o'Clock"
+msgstr "{current} Uhr"
+
+#. i18n: {current} and {next} are hour words; choose the appropriate hour.
+#: package/contents/ui/main.qml
+msgctxt "clock template quarter after"
+msgid "Quarter after {current}"
+msgstr "Viertel nach {current}"
+
+#. i18n: {current} and {next} are hour words; choose the appropriate hour.
+#: package/contents/ui/main.qml
+msgctxt "clock template half"
+msgid "Half past {current}"
+msgstr "halb {next}"
+
+#. i18n: {current} and {next} are hour words; choose the appropriate hour.
+#: package/contents/ui/main.qml
+msgctxt "clock template quarter before"
+msgid "Quarter 'til {next}"
+msgstr "Viertel vor {next}"
+
+#. i18n: {number} is the minute distance; {current} and {next} are hour words.
+#: package/contents/ui/main.qml
+msgctxt "clock template after"
+msgid "{number} after {current}"
+msgstr "{number} nach {current}"
+
+#. i18n: {number} is the minute distance; {current} and {next} are hour words.
+#: package/contents/ui/main.qml
+msgctxt "clock template before"
+msgid "{number} 'til {next}"
+msgstr "{number} vor {next}"
+
+#: package/metadata.json
+msgctxt "widget picker name"
+msgid "Precise Word Clock"
+msgstr "Präzise Wortuhr"
+
+#: package/metadata.json
+msgctxt "widget picker description"
+msgid "Displays the current time in words"
+msgstr "Zeigt die aktuelle Uhrzeit in Worten an"
+
+#~ msgctxt "clock template minute 00"
+#~ msgid "{current} o'Clock"
+#~ msgstr "{current} Uhr"
+
+#~ msgctxt "clock template minute 01"
+#~ msgid "One after {current}"
+#~ msgstr "Eins nach {current}"
+
+#~ msgctxt "clock template minute 02"
+#~ msgid "Two after {current}"
+#~ msgstr "Zwei nach {current}"
+
+#~ msgctxt "clock template minute 03"
+#~ msgid "Three after {current}"
+#~ msgstr "Drei nach {current}"
+
+#~ msgctxt "clock template minute 04"
+#~ msgid "Four after {current}"
+#~ msgstr "Vier nach {current}"
+
+#~ msgctxt "clock template minute 05"
+#~ msgid "Five after {current}"
+#~ msgstr "Fünf nach {current}"
+
+#~ msgctxt "clock template minute 06"
+#~ msgid "Six after {current}"
+#~ msgstr "Sechs nach {current}"
+
+#~ msgctxt "clock template minute 07"
+#~ msgid "Seven after {current}"
+#~ msgstr "Sieben nach {current}"
+
+#~ msgctxt "clock template minute 08"
+#~ msgid "Eight after {current}"
+#~ msgstr "Acht nach {current}"
+
+#~ msgctxt "clock template minute 09"
+#~ msgid "Nine after {current}"
+#~ msgstr "Neun nach {current}"
+
+#~ msgctxt "clock template minute 10"
+#~ msgid "Ten after {current}"
+#~ msgstr "Zehn nach {current}"
+
+#~ msgctxt "clock template minute 11"
+#~ msgid "Eleven after {current}"
+#~ msgstr "Elf nach {current}"
+
+#~ msgctxt "clock template minute 12"
+#~ msgid "Twelve after {current}"
+#~ msgstr "Zwölf nach {current}"
+
+#~ msgctxt "clock template minute 13"
+#~ msgid "Thirteen after {current}"
+#~ msgstr "Dreizehn nach {current}"
+
+#~ msgctxt "clock template minute 14"
+#~ msgid "Fourteen after {current}"
+#~ msgstr "Vierzehn nach {current}"
+
+#~ msgctxt "clock template minute 15"
+#~ msgid "Quarter after {current}"
+#~ msgstr "Viertel nach {current}"
+
+#~ msgctxt "clock template minute 16"
+#~ msgid "Sixteen after {current}"
+#~ msgstr "Sechzehn nach {current}"
+
+#~ msgctxt "clock template minute 17"
+#~ msgid "Seventeen after {current}"
+#~ msgstr "Siebzehn nach {current}"
+
+#~ msgctxt "clock template minute 18"
+#~ msgid "Eighteen after {current}"
+#~ msgstr "Achtzehn nach {current}"
+
+#~ msgctxt "clock template minute 19"
+#~ msgid "Nineteen after {current}"
+#~ msgstr "Neunzehn nach {current}"
+
+#~ msgctxt "clock template minute 20"
+#~ msgid "Twenty after {current}"
+#~ msgstr "Zwanzig nach {current}"
+
+#~ msgctxt "clock template minute 21"
+#~ msgid "Twenty-One after {current}"
+#~ msgstr "Einundzwanzig nach {current}"
+
+#~ msgctxt "clock template minute 22"
+#~ msgid "Twenty-Two after {current}"
+#~ msgstr "Zweiundzwanzig nach {current}"
+
+#~ msgctxt "clock template minute 23"
+#~ msgid "Twenty-Three after {current}"
+#~ msgstr "Dreiundzwanzig nach {current}"
+
+#~ msgctxt "clock template minute 24"
+#~ msgid "Twenty-Four after {current}"
+#~ msgstr "Vierundzwanzig nach {current}"
+
+#~ msgctxt "clock template minute 25"
+#~ msgid "Twenty-Five after {current}"
+#~ msgstr "Fünfundzwanzig nach {current}"
+
+#~ msgctxt "clock template minute 26"
+#~ msgid "Twenty-Six after {current}"
+#~ msgstr "Sechsundzwanzig nach {current}"
+
+#~ msgctxt "clock template minute 27"
+#~ msgid "Twenty-Seven after {current}"
+#~ msgstr "Siebenundzwanzig nach {current}"
+
+#~ msgctxt "clock template minute 28"
+#~ msgid "Twenty-Eight after {current}"
+#~ msgstr "Achtundzwanzig nach {current}"
+
+#~ msgctxt "clock template minute 29"
+#~ msgid "Twenty-Nine after {current}"
+#~ msgstr "Neunundzwanzig nach {current}"
+
+#~ msgctxt "clock template minute 30"
+#~ msgid "Half past {current}"
+#~ msgstr "halb {next}"
+
+#~ msgctxt "clock template minute 31"
+#~ msgid "Twenty-Nine 'til {next}"
+#~ msgstr "Neunundzwanzig vor {next}"
+
+#~ msgctxt "clock template minute 32"
+#~ msgid "Twenty-Eight 'til {next}"
+#~ msgstr "Achtundzwanzig vor {next}"
+
+#~ msgctxt "clock template minute 33"
+#~ msgid "Twenty-Seven 'til {next}"
+#~ msgstr "Siebenundzwanzig vor {next}"
+
+#~ msgctxt "clock template minute 34"
+#~ msgid "Twenty-Six 'til {next}"
+#~ msgstr "Sechsundzwanzig vor {next}"
+
+#~ msgctxt "clock template minute 35"
+#~ msgid "Twenty-Five 'til {next}"
+#~ msgstr "Fünfundzwanzig vor {next}"
+
+#~ msgctxt "clock template minute 36"
+#~ msgid "Twenty-Four 'til {next}"
+#~ msgstr "Vierundzwanzig vor {next}"
+
+#~ msgctxt "clock template minute 37"
+#~ msgid "Twenty-Three 'til {next}"
+#~ msgstr "Dreiundzwanzig vor {next}"
+
+#~ msgctxt "clock template minute 38"
+#~ msgid "Twenty-Two 'til {next}"
+#~ msgstr "Zweiundzwanzig vor {next}"
+
+#~ msgctxt "clock template minute 39"
+#~ msgid "Twenty-One 'til {next}"
+#~ msgstr "Einundzwanzig vor {next}"
+
+#~ msgctxt "clock template minute 40"
+#~ msgid "Twenty 'til {next}"
+#~ msgstr "Zwanzig vor {next}"
+
+#~ msgctxt "clock template minute 41"
+#~ msgid "Nineteen 'til {next}"
+#~ msgstr "Neunzehn vor {next}"
+
+#~ msgctxt "clock template minute 42"
+#~ msgid "Eighteen 'til {next}"
+#~ msgstr "Achtzehn vor {next}"
+
+#~ msgctxt "clock template minute 43"
+#~ msgid "Seventeen 'til {next}"
+#~ msgstr "Siebzehn vor {next}"
+
+#~ msgctxt "clock template minute 44"
+#~ msgid "Sixteen 'til {next}"
+#~ msgstr "Sechzehn vor {next}"
+
+#~ msgctxt "clock template minute 45"
+#~ msgid "Quarter 'til {next}"
+#~ msgstr "Viertel vor {next}"
+
+#~ msgctxt "clock template minute 46"
+#~ msgid "Fourteen 'til {next}"
+#~ msgstr "Vierzehn vor {next}"
+
+#~ msgctxt "clock template minute 47"
+#~ msgid "Thirteen 'til {next}"
+#~ msgstr "Dreizehn vor {next}"
+
+#~ msgctxt "clock template minute 48"
+#~ msgid "Twelve 'til {next}"
+#~ msgstr "Zwölf vor {next}"
+
+#~ msgctxt "clock template minute 49"
+#~ msgid "Eleven 'til {next}"
+#~ msgstr "Elf vor {next}"
+
+#~ msgctxt "clock template minute 50"
+#~ msgid "Ten 'til {next}"
+#~ msgstr "Zehn vor {next}"
+
+#~ msgctxt "clock template minute 51"
+#~ msgid "Nine 'til {next}"
+#~ msgstr "Neun vor {next}"
+
+#~ msgctxt "clock template minute 52"
+#~ msgid "Eight 'til {next}"
+#~ msgstr "Acht vor {next}"
+
+#~ msgctxt "clock template minute 53"
+#~ msgid "Seven 'til {next}"
+#~ msgstr "Sieben vor {next}"
+
+#~ msgctxt "clock template minute 54"
+#~ msgid "Six 'til {next}"
+#~ msgstr "Sechs vor {next}"
+
+#~ msgctxt "clock template minute 55"
+#~ msgid "Five 'til {next}"
+#~ msgstr "Fünf vor {next}"
+
+#~ msgctxt "clock template minute 56"
+#~ msgid "Four 'til {next}"
+#~ msgstr "Vier vor {next}"
+
+#~ msgctxt "clock template minute 57"
+#~ msgid "Three 'til {next}"
+#~ msgstr "Drei vor {next}"
+
+#~ msgctxt "clock template minute 58"
+#~ msgid "Two 'til {next}"
+#~ msgstr "Zwei vor {next}"
+
+#~ msgctxt "clock template minute 59"
+#~ msgid "One 'til {next}"
+#~ msgstr "Eins vor {next}"
+
+#~ msgctxt "clock exact hour 1"
+#~ msgid "One"
+#~ msgstr "Ein"
+
+#~ msgctxt "clock exact hour 2"
+#~ msgid "Two"
+#~ msgstr "Zwei"
+
+#~ msgctxt "clock exact hour 3"
+#~ msgid "Three"
+#~ msgstr "Drei"
+
+#~ msgctxt "clock exact hour 4"
+#~ msgid "Four"
+#~ msgstr "Vier"
+
+#~ msgctxt "clock exact hour 5"
+#~ msgid "Five"
+#~ msgstr "Fünf"
+
+#~ msgctxt "clock exact hour 6"
+#~ msgid "Six"
+#~ msgstr "Sechs"
+
+#~ msgctxt "clock exact hour 7"
+#~ msgid "Seven"
+#~ msgstr "Sieben"
+
+#~ msgctxt "clock exact hour 8"
+#~ msgid "Eight"
+#~ msgstr "Acht"
+
+#~ msgctxt "clock exact hour 9"
+#~ msgid "Nine"
+#~ msgstr "Neun"
+
+#~ msgctxt "clock exact hour 10"
+#~ msgid "Ten"
+#~ msgstr "Zehn"
+
+#~ msgctxt "clock exact hour 11"
+#~ msgid "Eleven"
+#~ msgstr "Elf"
+
+#~ msgctxt "clock exact hour 13"
+#~ msgid "Thirteen"
+#~ msgstr "Dreizehn"
+
+#~ msgctxt "clock exact hour 14"
+#~ msgid "Fourteen"
+#~ msgstr "Vierzehn"
+
+#~ msgctxt "clock exact hour 15"
+#~ msgid "Fifteen"
+#~ msgstr "Fünfzehn"
+
+#~ msgctxt "clock exact hour 16"
+#~ msgid "Sixteen"
+#~ msgstr "Sechzehn"
+
+#~ msgctxt "clock exact hour 17"
+#~ msgid "Seventeen"
+#~ msgstr "Siebzehn"
+
+#~ msgctxt "clock exact hour 18"
+#~ msgid "Eighteen"
+#~ msgstr "Achtzehn"
+
+#~ msgctxt "clock exact hour 19"
+#~ msgid "Nineteen"
+#~ msgstr "Neunzehn"
+
+#~ msgctxt "clock exact hour 20"
+#~ msgid "Twenty"
+#~ msgstr "Zwanzig"
+
+#~ msgctxt "clock exact hour 21"
+#~ msgid "Twenty-One"
+#~ msgstr "Einundzwanzig"
+
+#~ msgctxt "clock exact hour 22"
+#~ msgid "Twenty-Two"
+#~ msgstr "Zweiundzwanzig"
+
+#~ msgctxt "clock exact hour 23"
+#~ msgid "Twenty-Three"
+#~ msgstr "Dreiundzwanzig"
+
+#~ msgctxt "clock relative hour 1"
+#~ msgid "One"
+#~ msgstr "Eins"
+
+#~ msgctxt "clock relative hour 2"
+#~ msgid "Two"
+#~ msgstr "Zwei"
+
+#~ msgctxt "clock relative hour 3"
+#~ msgid "Three"
+#~ msgstr "Drei"
+
+#~ msgctxt "clock relative hour 4"
+#~ msgid "Four"
+#~ msgstr "Vier"
+
+#~ msgctxt "clock relative hour 5"
+#~ msgid "Five"
+#~ msgstr "Fünf"
+
+#~ msgctxt "clock relative hour 6"
+#~ msgid "Six"
+#~ msgstr "Sechs"
+
+#~ msgctxt "clock relative hour 7"
+#~ msgid "Seven"
+#~ msgstr "Sieben"
+
+#~ msgctxt "clock relative hour 8"
+#~ msgid "Eight"
+#~ msgstr "Acht"
+
+#~ msgctxt "clock relative hour 9"
+#~ msgid "Nine"
+#~ msgstr "Neun"
+
+#~ msgctxt "clock relative hour 10"
+#~ msgid "Ten"
+#~ msgstr "Zehn"
+
+#~ msgctxt "clock relative hour 11"
+#~ msgid "Eleven"
+#~ msgstr "Elf"
+
+#~ msgctxt "clock relative hour 13"
+#~ msgid "Thirteen"
+#~ msgstr "Dreizehn"
+
+#~ msgctxt "clock relative hour 14"
+#~ msgid "Fourteen"
+#~ msgstr "Vierzehn"
+
+#~ msgctxt "clock relative hour 15"
+#~ msgid "Fifteen"
+#~ msgstr "Fünfzehn"
+
+#~ msgctxt "clock relative hour 16"
+#~ msgid "Sixteen"
+#~ msgstr "Sechzehn"
+
+#~ msgctxt "clock relative hour 17"
+#~ msgid "Seventeen"
+#~ msgstr "Siebzehn"
+
+#~ msgctxt "clock relative hour 18"
+#~ msgid "Eighteen"
+#~ msgstr "Achtzehn"
+
+#~ msgctxt "clock relative hour 19"
+#~ msgid "Nineteen"
+#~ msgstr "Neunzehn"
+
+#~ msgctxt "clock relative hour 20"
+#~ msgid "Twenty"
+#~ msgstr "Zwanzig"
+
+#~ msgctxt "clock relative hour 21"
+#~ msgid "Twenty-One"
+#~ msgstr "Einundzwanzig"
+
+#~ msgctxt "clock relative hour 22"
+#~ msgid "Twenty-Two"
+#~ msgstr "Zweiundzwanzig"
+
+#~ msgctxt "clock relative hour 23"
+#~ msgid "Twenty-Three"
+#~ msgstr "Dreiundzwanzig"
