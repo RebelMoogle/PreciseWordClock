@@ -1,6 +1,11 @@
 .idea/
 .kdev4/
 
-# generated plasmoids
+# Generated Python and gettext files
+__pycache__/
+*.py[cod]
+*.mo
+
+# Generated plasmoids
 *.plasmoid
 /build/
