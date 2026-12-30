@@ -13,290 +13,373 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 1"
 msgid "One"
 msgstr "una"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 2"
 msgid "Two"
 msgstr "due"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 3"
 msgid "Three"
 msgstr "tre"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 4"
 msgid "Four"
 msgstr "quattro"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 5"
 msgid "Five"
 msgstr "cinque"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 6"
 msgid "Six"
 msgstr "sei"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 7"
 msgid "Seven"
 msgstr "sette"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 8"
 msgid "Eight"
 msgstr "otto"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 9"
 msgid "Nine"
 msgstr "nove"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 10"
 msgid "Ten"
 msgstr "dieci"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 11"
 msgid "Eleven"
 msgstr "undici"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 12"
 msgid "Twelve"
 msgstr "dodici"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 13"
 msgid "Thirteen"
 msgstr "tredici"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 14"
 msgid "Fourteen"
 msgstr "quattordici"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 15"
 msgid "Fifteen"
 msgstr "quindici"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 16"
 msgid "Sixteen"
 msgstr "sedici"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 17"
 msgid "Seventeen"
 msgstr "diciassette"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 18"
 msgid "Eighteen"
 msgstr "diciotto"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 19"
 msgid "Nineteen"
 msgstr "diciannove"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 20"
 msgid "Twenty"
 msgstr "venti"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 21"
 msgid "Twenty-One"
 msgstr "ventuno"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 22"
 msgid "Twenty-Two"
 msgstr "ventidue"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 23"
 msgid "Twenty-Three"
 msgstr "ventitré"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 24"
 msgid "Twenty-Four"
 msgstr "ventiquattro"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 25"
 msgid "Twenty-Five"
 msgstr "venticinque"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 26"
 msgid "Twenty-Six"
 msgstr "ventisei"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 27"
 msgid "Twenty-Seven"
 msgstr "ventisette"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 28"
 msgid "Twenty-Eight"
 msgstr "ventotto"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock number 29"
 msgid "Twenty-Nine"
 msgstr "ventinove"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock minute number 1"
 msgid "One"
 msgstr "un"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock minute number 2"
 msgid "Two"
 msgstr "due"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock minute number 21"
 msgid "Twenty-One"
 msgstr "ventuno"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock minute number 22"
 msgid "Twenty-Two"
 msgstr "ventidue"
 
+#. i18n: {number} is the minute distance one; include a unit if needed.
+#: package/contents/ui/Strings.qml
 msgctxt "clock minute singular"
 msgid "{number}"
 msgstr "{number} minuto"
 
+#. i18n: {number} is a minute distance greater than one; include a unit if needed.
+#: package/contents/ui/Strings.qml
 msgctxt "clock minute plural"
 msgid "{number}"
 msgstr "{number} minuti"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock exact midnight"
 msgid "Midnight"
 msgstr "Mezzanotte"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock relative midnight"
 msgid "Midnight"
 msgstr "Sono le dodici"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock exact noon"
 msgid "Noon"
 msgstr "Mezzogiorno"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock relative noon"
 msgid "Noon"
 msgstr "Sono le dodici"
 
+#: package/contents/ui/Strings.qml
 msgctxt "clock exact hour one"
 msgid "One"
 msgstr "una"
 
+#. i18n: {number} is the hour word for one; include a unit if needed.
+#: package/contents/ui/Strings.qml
 msgctxt "clock hour singular"
 msgid "{number}"
 msgstr "È l'{number}"
 
+#. i18n: {number} is an hour word greater than one; include a unit if needed.
+#: package/contents/ui/Strings.qml
 msgctxt "clock hour plural"
 msgid "{number}"
 msgstr "Sono le {number}"
 
+#. i18n: {current} is the exact hour.
+#: package/contents/ui/Strings.qml
 msgctxt "clock template exact hour"
 msgid "{current} o'Clock"
 msgstr "{current}"
 
+#. i18n: {current} and {next} are hour words; choose the appropriate hour.
+#: package/contents/ui/Strings.qml
 msgctxt "clock template quarter after"
 msgid "Quarter after {current}"
 msgstr "{current} e un quarto"
 
+#. i18n: {current} and {next} are hour words; choose the appropriate hour.
+#: package/contents/ui/Strings.qml
 msgctxt "clock template half"
 msgid "Half past {current}"
 msgstr "{current} e mezza"
 
+#. i18n: The current hour is noon or midnight; {next} is the following hour.
+#: package/contents/ui/Strings.qml
 msgctxt "clock template half noon midnight"
 msgid "Half past {current}"
 msgstr "{current} e mezza"
 
+#. i18n: {current} and {next} are hour words; choose the appropriate hour.
+#: package/contents/ui/Strings.qml
 msgctxt "clock template quarter before"
 msgid "Quarter 'til {next}"
 msgstr "{next} meno un quarto"
 
+#. i18n: {number} is the minute distance; {current} and {next} are hour words.
+#: package/contents/ui/Strings.qml
 msgctxt "clock template after"
 msgid "{number} after {current}"
 msgstr "{current} e {number}"
 
+#. i18n: {number} is the minute distance; {current} and {next} are hour words.
+#: package/contents/ui/Strings.qml
 msgctxt "clock template before"
 msgid "{number} 'til {next}"
 msgstr "{next} meno {number}"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@title configuration page"
 msgid "Appearance"
 msgstr "Aspetto"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@label clock hour format"
 msgid "Time format:"
 msgstr "Formato dell'ora:"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@option:check clock hour format"
 msgid "Use 24-hour time"
 msgstr "Usa il formato a 24 ore"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@label widget background"
 msgid "Background:"
 msgstr "Sfondo:"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@option:check widget background"
 msgid "Show widget background"
 msgstr "Mostra lo sfondo dell'oggetto"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@label clock font"
 msgid "Font:"
 msgstr "Carattere:"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@item default font family"
 msgid "System default"
 msgstr "Predefinito di sistema"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@action reset font settings"
 msgid "Use system default"
 msgstr "Usa le impostazioni predefinite di sistema"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@label clock font size"
 msgid "Font size:"
 msgstr "Dimensione del carattere:"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@item default font size"
 msgid "System default"
 msgstr "Predefinito di sistema"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@label clock text color"
 msgid "Text color:"
 msgstr "Colore del testo:"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@option:check use theme text color"
 msgid "Use system color"
 msgstr "Usa il colore di sistema"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@label custom clock text color"
 msgid "Custom text color:"
 msgstr "Colore personalizzato del testo:"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@label clock text shadow"
 msgid "Shadow:"
 msgstr "Ombra:"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@option:check text shadow"
 msgid "Show text shadow"
 msgstr "Mostra l'ombra del testo"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@label text shadow color"
 msgid "Shadow color:"
 msgstr "Colore dell'ombra:"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@label horizontal shadow displacement in pixels"
 msgid "Shadow horizontal offset (px):"
 msgstr "Scostamento orizzontale dell'ombra (px):"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@label vertical shadow displacement in pixels"
 msgid "Shadow vertical offset (px):"
 msgstr "Scostamento verticale dell'ombra (px):"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@label text shadow softness"
 msgid "Shadow softness:"
 msgstr "Sfumatura dell'ombra:"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@info:tooltip shadow softness percentage; %1 is the value"
 msgid "%1%"
 msgstr "%1%"
 
+#: package/contents/ui/Strings.qml
 msgctxt "@title:window font selection dialog"
 msgid "Choose a font"
 msgstr "Scegli un carattere"
 
+#: package/metadata.json
 msgctxt "widget picker name"
 msgid "Precise Word Clock"
 msgstr "Orologio preciso in parole"
 
+#: package/metadata.json
 msgctxt "widget picker description"
 msgid "Displays the current time in words"
 msgstr "Mostra l'ora attuale in parole"
