@@ -85,6 +85,20 @@ class TranslationTests(unittest.TestCase):
     def test_ui_placeholder_is_required(self):
         self.validate_modified('msgstr "%1 %"', 'msgstr "Prozent"', "incorrect placeholders")
 
+    def test_hour_unit_requires_one_number_token(self):
+        self.validate_modified(
+            'msgctxt "clock hour singular"\nmsgid "{number}"\nmsgstr "{number}"',
+            'msgctxt "clock hour singular"\nmsgid "{number}"\nmsgstr "{number} {number}"',
+            "invalid hour unit token",
+        )
+
+    def test_hour_unit_rejects_hour_tokens(self):
+        self.validate_modified(
+            'msgctxt "clock hour plural"\nmsgid "{number}"\nmsgstr "{number}"',
+            'msgctxt "clock hour plural"\nmsgid "{number}"\nmsgstr "{current}"',
+            "invalid hour unit token",
+        )
+
     def test_translation_calls_outside_provider_are_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "component.qml"
@@ -104,16 +118,27 @@ class TranslationTests(unittest.TestCase):
                         translations.check_source(source)
 
     def test_qml_test_translations_match_the_catalog(self):
-        qml = (ROOT / "tests" / "tst_localization.qml").read_text(encoding="utf-8")
-        mocked = dict(re.findall(r'"((?:clock |@)[^"]+)": "([^"]+)"', qml))
-        catalog = {
-            context: value for (context, _), (value, fuzzy)
-            in translations.read_po(ROOT / "translations" / "de.po").items()
-            if not fuzzy
-        }
-        self.assertTrue(mocked)
-        for context, value in mocked.items():
-            self.assertEqual(value, catalog[context], context)
+        for test_file, locale in (("tst_localization.qml", "de"), ("tst_french.qml", "fr")):
+            with self.subTest(locale=locale):
+                qml = (ROOT / "tests" / test_file).read_text(encoding="utf-8")
+                mocked = dict(re.findall(r'"((?:clock |@)[^"]+)": "([^"]+)"', qml))
+                catalog = {
+                    context: value for (context, _), (value, fuzzy)
+                    in translations.read_po(ROOT / "translations" / f"{locale}.po").items()
+                    if not fuzzy
+                }
+                self.assertTrue(mocked)
+                for context, value in mocked.items():
+                    self.assertEqual(value, catalog[context], context)
+
+    def test_french_catalog_is_complete(self):
+        french = translations.read_po(ROOT / "translations" / "fr.po")
+        for key in self.template:
+            with self.subTest(context=key[0]):
+                self.assertIn(key, french)
+                value, fuzzy = french[key]
+                self.assertTrue(value)
+                self.assertFalse(fuzzy)
 
     def test_catalog_and_package(self):
         translations.check()
@@ -129,7 +154,16 @@ class TranslationTests(unittest.TestCase):
                 plugin = json.loads(archive.read("metadata.json"))["KPlugin"]
                 self.assertEqual(plugin["Name[de]"], "Präzise Wortuhr")
                 self.assertEqual(plugin["Description[de]"], "Zeigt die aktuelle Uhrzeit in Worten an")
+                self.assertEqual(plugin["Name[fr]"], "Horloge précise en toutes lettres")
+                self.assertEqual(plugin["Description[fr]"], "Affiche l’heure actuelle en toutes lettres")
                 domain = "plasma_applet_" + plugin["Id"]
+                french_mo = archive.read(f"contents/locale/fr/LC_MESSAGES/{domain}.mo")
+                french = gettext.GNUTranslations(io.BytesIO(french_mo))
+                self.assertEqual(french.pgettext("clock hour singular", "{number}"), "{number} heure")
+                self.assertEqual(
+                    french.pgettext("clock template half noon midnight", "Half past {current}"),
+                    "Il est {current} et demi",
+                )
                 mo = archive.read(f"contents/locale/de/LC_MESSAGES/{domain}.mo")
                 catalog = gettext.GNUTranslations(io.BytesIO(mo))
                 self.assertEqual(

@@ -46,6 +46,14 @@ QtObject {
     function relativeNoon() { return i18nc("clock relative noon", "Noon"); }
     function exactOne() { return i18nc("clock exact hour one", "One"); }
 
+    function singularHour() {
+        // i18n: {number} is the hour word for one; include a unit if needed.
+        return i18nc("clock hour singular", "{number}");
+    }
+    function pluralHour() {
+        // i18n: {number} is an hour word greater than one; include a unit if needed.
+        return i18nc("clock hour plural", "{number}");
+    }
     function exactHour() {
         // i18n: {current} is the exact hour.
         return i18nc("clock template exact hour", "{current} o'Clock");
@@ -57,6 +65,10 @@ QtObject {
     function half() {
         // i18n: {current} and {next} are hour words; choose the appropriate hour.
         return i18nc("clock template half", "Half past {current}");
+    }
+    function halfNoonMidnight() {
+        // i18n: The current hour is noon or midnight; {next} is the following hour.
+        return i18nc("clock template half noon midnight", "Half past {current}");
     }
     function quarterBefore() {
         // i18n: {current} and {next} are hour words; choose the appropriate hour.

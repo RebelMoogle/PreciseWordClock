@@ -15,6 +15,7 @@ TestCase {
             "clock template exact hour": "{current} Uhr",
             "clock template quarter after": "Viertel nach {current}",
             "clock template half": "halb {next}",
+            "clock template half noon midnight": "halb {next}",
             "clock template quarter before": "Viertel vor {next}",
             "clock template after": "{number} nach {current}",
             "clock template before": "{number} vor {next}",

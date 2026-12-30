@@ -186,6 +186,18 @@ msgctxt "clock exact hour one"
 msgid "One"
 msgstr "Ein"
 
+#. i18n: {number} is the hour word for one; include a unit if needed.
+#: package/contents/ui/Strings.qml
+msgctxt "clock hour singular"
+msgid "{number}"
+msgstr "{number}"
+
+#. i18n: {number} is an hour word greater than one; include a unit if needed.
+#: package/contents/ui/Strings.qml
+msgctxt "clock hour plural"
+msgid "{number}"
+msgstr "{number}"
+
 #. i18n: {current} is the exact hour.
 #: package/contents/ui/Strings.qml
 msgctxt "clock template exact hour"
@@ -201,6 +213,12 @@ msgstr "Viertel nach {current}"
 #. i18n: {current} and {next} are hour words; choose the appropriate hour.
 #: package/contents/ui/Strings.qml
 msgctxt "clock template half"
+msgid "Half past {current}"
+msgstr "halb {next}"
+
+#. i18n: The current hour is noon or midnight; {next} is the following hour.
+#: package/contents/ui/Strings.qml
+msgctxt "clock template half noon midnight"
 msgid "Half past {current}"
 msgstr "halb {next}"
 

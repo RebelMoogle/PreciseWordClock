@@ -35,9 +35,10 @@ PlasmoidItem {
         if (hour === 12)
             return exact ? root.strings.exactNoon() : root.strings.relativeNoon();
         const displayed = use24Hour ? hour : hour % 12;
-        if (exact && displayed === 1)
-            return root.strings.exactOne();
-        return root.numberText(displayed);
+        const word = exact && displayed === 1
+            ? root.strings.exactOne() : root.numberText(displayed);
+        const template = displayed === 1 ? root.strings.singularHour() : root.strings.pluralHour();
+        return template.replace("{number}", word);
     }
 
     function timeInWords(date, use24Hour) {
@@ -52,7 +53,8 @@ PlasmoidItem {
         } else if (minute === 15) {
             template = root.strings.quarterAfter();
         } else if (minute === 30) {
-            template = root.strings.half();
+            template = hour === 0 || hour === 12
+                ? root.strings.halfNoonMidnight() : root.strings.half();
         } else if (minute === 45) {
             template = root.strings.quarterBefore();
         } else if (minute < 30) {
